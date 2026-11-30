@@ -1,0 +1,12 @@
+
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+venv/
+.venv/
+*.mp3
+*.wav
+*.ogg
+.DS_Store
