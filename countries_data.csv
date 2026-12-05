@@ -1,0 +1,220 @@
+Country,Population,Area (km2),Continent,Official Language
+Trinidad and Tobago,1369125.0,5128.0,North America,English
+Saint Vincent and the Grenadines,109296.0,389.0,North America,English
+Saint Lucia,167591.0,617.012867,North America,English
+Saint Kitts and Nevis,46922.0,271.95,North America,English
+Jamaica,2697983.0,10991.90954,North America,English
+Grenada,114299.0,348.5,North America,English
+Guatemala,17263239.0,108889.0,North America,Spanish
+The Bahamas,399440.0,13878.0,North America,English
+Antigua and Barbuda,101489.0,440.29,North America,Spanish
+Honduras,8303771.0,112492.0,North America,Spanish
+Dominica,74656.0,751.096551,North America,English
+Dominican Republic,10760028.0,48670.82,North America,Spanish
+Haiti,10981229.0,27750.0,North America,French
+El Salvador,6029976.0,21041.0,North America,Spanish
+Iran,92417700.0,1648195.0,Asia,Persian
+Iraq,38274618.0,437072.0,Asia,Arabic
+Costa Rica,5265575.0,51179.92,North America,Spanish
+Israel,9840000.0,20770.0,Asia,Hebrew
+Panama,4570133.0,74177.3,North America,Spanish
+Yemen,28250420.0,455503.0,Asia,Arabic
+Jordan,10428241.0,89341.0,Asia,Arabic
+Nicaragua,5142098.0,120340.0,North America,Spanish
+Kyrgyzstan,7281800.0,199951.0,Asia,Kyrgyz
+Kuwait,4464000.0,17818.0,Asia,Arabic
+Laos,6858160.0,236800.0,Asia,Lao
+Lebanon,6100075.0,10452.0,Asia,Arabic
+Maldives,436330.0,298.0,Asia,Maldivian
+Malaysia,34231700.0,330803.0,Asia,Malay
+Myanmar,53370609.0,676577.2,Asia,Burmese
+Nepal,29164578.0,147181.254346,Asia,Nepali
+Oman,4829480.0,309500.0,Asia,Arabic
+Pakistan,223773700.0,881913.0,Asia,Urdu
+Qatar,2639211.0,11437.0,Asia,Arabic
+Saudi Arabia,33000000.0,2250000.0,Asia,Arabic
+Sri Lanka,21444000.0,65610.0,Asia,Tamil
+Syria,23865423.0,185180.0,Asia,Arabic
+Tajikistan,9504000.0,143100.0,Asia,Tajik
+Thailand,66188503.0,513119.5,Asia,Thai
+Turkmenistan,6117933.0,491210.0,Asia,Turkmen
+United Arab Emirates,9890400.0,83600.0,Asia,Arabic
+Vietnam,96208984.0,331690.0,Asia,Vietnamese
+South Korea,51466201.0,100295.0,Asia,Korean
+Afghanistan,41454761.0,652230.0,Asia,Uzbek
+Bangladesh,171466990.0,147570.0,Asia,Bangla
+Mali,22395489.0,1241231.0,Africa,Bambara
+Angola,36749906.0,1246700.0,Africa,Portuguese
+Bhutan,787424.0,38394.0,Asia,Dzongkha
+Brunei,458949.0,5765.313533,Asia,British English
+Tanzania,57310019.0,947303.0,Africa,English
+Philippines,112729484.0,343448.0,Asia,English
+Central African Republic,5152421.0,622984.0,Africa,French
+Togo,7797694.0,56785.0,Africa,French
+Tunisia,11565204.0,163610.0,Africa,Arabic
+Zambia,19610769.0,752618.0,Africa,English
+Zimbabwe,15178979.0,390757.0,Africa,English
+South Sudan,12575714.0,644329.0,Africa,English
+Benin,14111034.0,114763.0,Africa,French
+Botswana,2480244.0,581737.0,Africa,English
+Burkina Faso,23025776.0,274200.0,Africa,Dioula
+Burundi,13689450.0,27834.0,Africa,French
+Comoros,902348.0,2034.0,Africa,French
+Republic of the Congo,6142180.0,342000.0,Africa,French
+Democratic Republic of the Congo,105789731.0,2345410.0,Africa,French
+Djibouti,1152944.0,23200.0,Africa,French
+Equatorial Guinea,1847549.0,28051.0,Africa,French
+Eritrea,3497000.0,117600.0,Africa,English
+Gabon,2025137.0,267667.0,Africa,French
+The Gambia,2639916.0,11300.0,Africa,English
+Guinea,17521167.0,245857.0,Africa,French
+Guinea-Bissau,1861283.0,36125.0,Africa,Portuguese
+Ivory Coast,31165654.0,322463.0,Africa,French
+Cameroon,28372687.0,475442.0,Africa,French
+Cape Verde,555988.0,4033.0,Africa,Portuguese
+Lesotho,2007201.0,30355.0,Africa,English
+Liberia,5214030.0,111369.0,Africa,English
+Libya,7381023.0,1759540.0,Africa,Arabic
+Madagascar,31964956.0,587295.0,Africa,French
+Malawi,17563749.0,118484.0,Africa,English
+Mauritania,4736139.0,1030700.0,Africa,French
+Mauritius,1264613.0,2040.0,Africa,French
+Morocco,36828330.0,446550.0,Africa,Arabic
+Mozambique,29668834.0,801590.0,Africa,Portuguese
+Namibia,2533794.0,825615.0,Africa,English
+Niger,21477348.0,1267000.0,Africa,Hausa
+Nigeria,211400708.0,923768.0,Africa,English
+Uganda,47123531.0,241038.0,Africa,English
+Rwanda,14569341.0,26338.0,Africa,French
+São Tomé and Príncipe,204327.0,1001.0,Africa,Portuguese
+Senegal,16876720.0,196722.0,Africa,French
+Seychelles,119773.0,459.0,Africa,French
+Sierra Leone,7557212.0,71740.0,Africa,English
+Somalia,11031386.0,637657.0,Africa,Somali
+Sudan,40533330.0,1878000.0,Africa,English
+Eswatini,1230506.0,17364.0,Africa,English
+Kosovo,1586659.0,10909.0,Europe,Albanian
+Aruba,106739.0,193.0,North America,Dutch
+Northern Cyprus,489308.0,3355.0,Europe,Turkish
+Curaçao,152849.0,444.0,North America,English
+Sint Maarten,43847.0,34.0,North America,English
+Cook Islands,14222.0,240.0,Insular Oceania,English
+Canada,36991981.0,9984670.0,North America,French
+Japan,123802000.0,377973.68,Asia,Japanese
+Norway,5627400.0,385207.0,Europe,Norwegian
+Ireland,5149139.0,69797.0,Europe,English
+Hungary,9603634.0,93011.4,Europe,Hungarian
+Spain,48592909.0,505990.0,Europe,Spanish
+United States,340110988.0,9833517.0,North America,Spanish
+Belgium,11825551.0,30688.0,Europe,French
+Luxembourg,690959.0,2593.05,Europe,French
+Finland,5652881.0,338478.34,Europe,Finnish
+Sweden,10609460.0,447425.16,Europe,Swedish
+Denmark,5822863.0,42925.46,Europe,Danish
+Poland,37563071.0,312683.0,Europe,Polish
+Lithuania,2860002.0,65300.0,Europe,Lithuanian
+Italy,58850717.0,302068.0,Europe,Italian
+Switzerland,9104063.0,41291.0,Europe,French
+Austria,8979894.0,83878.99,Europe,German
+Greece,10482487.0,131957.0,Europe,Greek
+Turkey,85372377.0,783562.0,Europe,Turkish
+Portugal,10347892.0,92225.0,Europe,Portuguese
+Netherlands,17942942.0,37378.0,Europe,Dutch
+Uruguay,3444263.0,176215.0,South America,N/A
+Egypt,114535772.0,1010407.87,Africa,Arabic
+Mexico,132274416.0,1960647.0,North America,Spanish
+Kenya,48468138.0,581309.0,Africa,English
+Ethiopia,128691692.0,1129819.0,Africa,Amharic
+Ghana,32833031.0,238535.0,Africa,English
+France,68605616.0,643801.0,Europe,French
+United Kingdom,67326569.0,242495.0,Europe,English
+People's Republic of China,1404890000.0,9562910.0,Asia,Putonghua
+Brazil,214211951.0,8509360.85,South America,Portuguese
+Russia,146119928.0,17098246.0,Europe,Russian
+Germany,83467117.0,357587.77,Europe,German
+Belarus,9056080.0,207596.76,Europe,Russian
+Iceland,364260.0,103004.0,Europe,Icelandic
+Estonia,1369995.0,45335.0,Europe,Estonian
+Latvia,1845096.0,61760.39,Europe,Latvian
+Ukraine,41167335.0,603550.0,Europe,Ukrainian
+Czech Republic,10909500.0,78871.0,Europe,Czech
+Slovakia,5409407.0,49033.720839,Europe,Slovak
+Slovenia,2066880.0,20271.0,Europe,Slovene
+Moldova,2409207.0,33843.5,Europe,Romanian
+Romania,19053815.0,238397.0,Europe,Romanian
+Bulgaria,6423207.0,110993.6,Europe,Bulgarian
+North Macedonia,1836713.0,25713.0,Europe,Albanian
+Albania,2811655.0,28748.0,Europe,Albanian
+Croatia,3871833.0,56594.0,Europe,Croatian
+Bosnia and Herzegovina,3816459.0,10.0,Europe,Croatian
+Azerbaijan,10180770.0,86600.0,Asia,Azerbaijani
+Andorra,89752.0,468.0,Europe,Catalan
+Cyprus,1344976.0,9242.45,Europe,Turkish
+Georgia,3929581.0,69700.0,Europe,Georgian
+Kazakhstan,20139914.0,2724910.0,Europe,Russian
+Malta,553214.0,316.0,Europe,English
+Monaco,38857.0,2.08,Europe,French
+Montenegro,617213.0,13883.0,Europe,Montenegrin
+Vatican City,466.0,0.44,Europe,Latin
+San Marino,34167.0,61.2,Europe,Italian
+Cuba,10985974.0,109884.0,North America,Spanish
+Belize,411106.0,22966.0,North America,English
+Barbados,303431.0,439.0,North America,English
+Indonesia,275439000.0,1916907.0,Asia,Indonesian
+South Africa,62027503.0,1220813.0,Africa,English
+Algeria,46164219.0,2381741.0,Africa,Arabic
+Uzbekistan,34915100.0,448978.0,Asia,Uzbek
+Chile,19458000.0,756102.0,South America,Spanish
+Singapore,5866139.0,719.1,Asia,English
+Liechtenstein,37922.0,160.5,Europe,German
+Bahrain,1569666.0,786.5,Asia,Arabic
+Armenia,2930450.0,29743.423459,Asia,Armenian
+Serbia,6605168.0,88499.0,Europe,Serbian
+Australia,27614411.0,7688287.0,Oceania,English
+Argentina,47327407.0,2780085.0,South America,Spanish
+Peru,34157732.0,1285215.6,South America,Spanish
+North Korea,26418204.0,120540.0,Asia,Korean
+Cambodia,17423880.0,181035.0,Asia,Khmer
+Timor-Leste,1400638.0,14918.72,Asia,Portuguese
+Chad,19319064.0,1284000.0,Africa,French
+New Zealand,5307800.0,268021.0,Oceania,English
+India,1326093247.0,3287593.0,Asia,Hindi
+Tuvalu,10643.0,25.63,Insular Oceania,English
+Tonga,108020.0,748.506563,Oceania,English
+Samoa,200010.0,2842.0,Oceania,English
+Solomon Islands,611343.0,28400.0,Insular Oceania,English
+Kingdom of the Netherlands,17100715.0,42201.0,Europe,Dutch
+Niue,1821.0,260.0,Insular Oceania,English
+Somaliland,6500000.0,177000.0,Africa,English
+Muscat and Oman,,,Asia,N/A
+Principality of Waldeck,59000.0,1121.0,N/A,German
+Bosnia,,,N/A,N/A
+Palestine,5227193.0,6020.0,Asia,Arabic
+Kingdom of Denmark,5930987.0,2220930.0,Europe,Danish
+Provisional Revolutionary Government of the Republic of South Vietnam,19400000.0,173809.0,Asia,Vietnamese
+Mirdasid dynasty,,500.0,N/A,N/A
+Abbasid Caliphate of Cairo,,5000000.0,N/A,N/A
+Emirate of Lengeh,,,Asia,Arabic
+Sultanate of Muscat,,,N/A,N/A
+Pahlavi Iran,,648195.0,Asia,N/A
+Kashmir Sultanate,280000.0,250200.0,Indian subcontinent,N/A
+Emirate of Al Qawasim,,,Asia,Arabic
+Maragheh Khanate,,,Asia,Persian
+Tamil Eelam,,,N/A,N/A
+Nucleus Institute,,,N/A,N/A
+Fiji,926276.0,18274.0,Insular Oceania,English
+Venezuela,31250306.0,912050.0,South America,Spanish
+Suriname,563402.0,163270.0,South America,Dutch
+Paraguay,6811297.0,406756.0,South America,Spanish
+Guyana,878674.0,214970.0,South America,English
+Ecuador,16938986.0,257204.27,South America,Spanish
+Colombia,52321152.0,1141748.0,South America,Spanish
+Bolivia,12244159.0,1098581.0,South America,Spanish
+Marshall Islands,53127.0,181.0,Oceania,English
+Kiribati,134518.0,811.0,Insular Oceania,English
+Mongolia,3409939.0,1564116.0,Asia,Mongolian
+Vanuatu,300019.0,12190.0,Insular Oceania,French
+Papua New Guinea,8935000.0,462840.0,Oceania,English
+Palau,21729.0,465.550362,Insular Oceania,English
+Nauru,13650.0,21.2,Oceania,English
+Federated States of Micronesia,75817.0,702.0,Oceania,English
