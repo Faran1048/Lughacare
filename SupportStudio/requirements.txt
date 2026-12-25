@@ -1,0 +1,6 @@
+flask
+requests
+deep-translator
+edge-tts
+waitress
+gTTS

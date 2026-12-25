@@ -1,0 +1,112 @@
+{
+  "salon": {
+    "name": "Noor Salon",
+    "hours": [
+      10,
+      19
+    ],
+    "address": "12 Garden Road, Lahore",
+    "services": [
+      [
+        "Haircut",
+        "بالوں کی کٹائی",
+        "Haarschnitt",
+        1200,
+        "cut|hair|baal|بال|کٹنگ|ہیئر|کٹوانے|haare"
+      ],
+      [
+        "Facial",
+        "فیشل",
+        "Gesichtsbehandlung",
+        2500,
+        "facial|فیشل|gesicht"
+      ],
+      [
+        "Bridal makeup",
+        "دلہن کا میک اپ",
+        "Braut Make-up",
+        15000,
+        "bridal|makeup|make up|دلہن|میک اپ|braut"
+      ]
+    ],
+    "faq": [
+      [
+        "parking|پارکنگ|parken",
+        "Free parking is behind the salon.",
+        "سیلون کے پیچھے مفت پارکنگ ہے۔",
+        "Hinter dem Salon können Sie kostenlos parken."
+      ]
+    ]
+  },
+  "dental": {
+    "name": "Smile Dental",
+    "hours": [
+      9,
+      17
+    ],
+    "address": "24 Canal Road, Lahore",
+    "services": [
+      [
+        "Checkup",
+        "دانتوں کا معائنہ",
+        "Kontrolle",
+        1500,
+        "check up|checkup|consultation|معائنہ|چیک اپ|kontrolle"
+      ],
+      [
+        "Cleaning",
+        "دانتوں کی صفائی",
+        "Zahnreinigung",
+        3500,
+        "cleaning|scaling|safai|صفائی|سکیلنگ|reinigung"
+      ],
+      [
+        "Filling",
+        "فلنگ",
+        "Füllung",
+        4500,
+        "filling|فلنگ|füllung"
+      ]
+    ],
+    "faq": [
+      [
+        "insurance|انشورنس|versicherung",
+        "We accept self-payment only.",
+        "فیس خود ادا کرنا ہوگی۔",
+        "Wir behandeln nur Selbstzahler."
+      ]
+    ]
+  },
+  "repair": {
+    "name": "Orbit Repairs",
+    "hours": [
+      10,
+      18
+    ],
+    "address": "8 Market Road, Lahore",
+    "services": [
+      [
+        "Phone inspection",
+        "موبائل کی جانچ",
+        "Handyprüfung",
+        500,
+        "phone|mobile|موبائل|handy"
+      ],
+      [
+        "Laptop inspection",
+        "لیپ ٹاپ کی جانچ",
+        "Laptopprüfung",
+        1000,
+        "laptop|لیپ ٹاپ|notebook"
+      ]
+    ],
+    "faq": [
+      [
+        "warranty|وارنٹی|garantie",
+        "Repairs include a 30-day workmanship warranty.",
+        "مرمت کے کام کی تیس دن کی وارنٹی ہے۔",
+        "Auf die Reparaturarbeit geben wir 30 Tage Garantie."
+      ]
+    ]
+  }
+}

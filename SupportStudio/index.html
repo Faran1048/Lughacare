@@ -1,0 +1,143 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>LughaCare • Live</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1050px;padding:4vw;background:#f1f5f3;color:#142e30;font:16px/1.5 'Segoe UI',sans-serif}header,form,.row{display:flex;align-items:center;gap:10px}header{justify-content:space-between;margin-bottom:32px}strong{font-size:24px;letter-spacing:-1px}main{display:grid;grid-template-columns:36% 1fr;gap:20px}section,aside{border-radius:28px;padding:28px;background:white;box-shadow:0 12px 40px #17383209}aside{background:#10393a;color:white}small{font-size:12px;font-weight:700;letter-spacing:1.4px;color:#48706b}aside small{color:#9ee9cc}h1{font-size:34px;letter-spacing:-1px;line-height:1.15}h2{margin:0}input,button,select{font:inherit;padding:13px;border:1px solid #cadad7;border-radius:14px;min-width:0;width:100%;background:white;color:#163938}button{background:#a1f2ce;border:none;font-weight:650;cursor:pointer}button:hover{filter:brightness(.92)}button:disabled{opacity:.55}label{display:block;margin:18px 0 6px}#end{background:#ffe0db;color:#822a20}#feed{height:380px;overflow:auto;margin:20px 0}article{background:#eff4f3;border-radius:18px;padding:15px;margin:12px 0;width:90%;overflow-wrap:anywhere}article.mine{background:#daf7eb;margin-left:auto}article p{font-size:20px;margin:6px 0}article button,form button{width:auto}#wave{display:flex;height:76px;align-items:center;gap:5px}i{width:5px;background:#a1f2ce;border-radius:10px}.active i{animation:b .7s ease-in-out infinite alternate}@keyframes b{to{transform:scaleY(.3)}}@media(prefers-reduced-motion:reduce){i{animation:none!important}}@media(max-width:730px){main{display:block}section{margin-top:16px}}[hidden]{display:none!important}:focus-visible{outline:4px solid #dc991a}
+</style>
+<header><strong>◉ LughaCare</strong><a href="/assistant" style="color:#10393a;font-weight:650">Business assistant →</a></header>
+<main><aside><small id=route>LIVE TRANSLATION</small><div id=wave></div>
+<h1 id=titleText>Two languages.<br>One call.</h1>
+<div id=setup><label for=language>I speak and hear</label><select id=language><option value=ur>اردو • Urdu</option><option value=en>English</option><option value=de>Deutsch</option></select>
+<label for="gender">Voice you hear</label><select id="gender"><option value="female">Female</option><option value="male">Male</option></select>
+<button type="button" id="previewVoice" style="font-size:14px;padding:9px 14px;margin:6px 0">▷ Preview voice</button>
+<div id="voiceInfo" role="status" style="font-size:13px;margin-bottom:10px">If unavailable, playback uses a default voice.</div><label for=code>Room code</label><input id=code placeholder="From the host laptop"><p>Use headphones. Speech and text may be processed online. Only join with consent.</p><button id=join>Join room →</button></div>
+<div id=controls hidden><p id=engine></p><button id=mic>Start microphone</button><p>Speak one sentence, then pause. Wait for the reply.</p><button id=end>Leave call</button></div>
+<p id=statusLine role=status></p></aside>
+<section><small id=presence>OFFLINE</small><h2>Conversation</h2><div id=feed role=log><p id=hint>Translated captions will appear here. Open a caption to check the original wording.</p></div>
+<form><input aria-label="Message" id=msg dir=auto placeholder="Type a message…" maxlength=500><button id=send disabled>Send ↑</button></form></section></main>
+<script>
+{
+ const el=id=>document.getElementById(id),g=el('gender'),btn=el('previewVoice'),info=el('voiceInfo')
+ const pref='lc.voice.'+location.pathname
+ g.value=localStorage.getItem(pref)==='male'?'male':'female'
+ let player
+ g.onchange=()=>{player?.pause();localStorage.setItem(pref,g.value);info.textContent='Voice saved on this device.'}
+ btn.onclick=async()=>{
+ player?.pause();btn.disabled=true;info.textContent='Preparing preview…'
+ const lang=el('language')?.value||(el('lang').value==='auto'?el('spoken').value:el('lang').value)
+ const gender=g.value
+ try{
+ const r=await fetch('/voice/preview',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({gender,lang})})
+ const v=await r.json()
+ if(!v.audio)throw Error()
+ if(g.value!==gender)return
+ player=new Audio('data:audio/mpeg;base64,'+v.audio);await player.play()
+ info.textContent='Preview · '+gender+' · '+lang.toUpperCase()
+ }catch{info.textContent='Voice unavailable. Check your connection and retry.'}finally{btn.disabled=false}
+ }
+}
+</script>
+<script>
+const $=id=>document.getElementById(id),names={ur:'Urdu',de:'German',en:'English'},locales={ur:'ur-PK',en:'en-US',de:'de-DE'},id=crypto.randomUUID(),say=t=>$('statusLine').textContent=t
+for(let n=0;n<32;n++)$('wave').innerHTML+='<i style="height:'+(9+Math.abs(Math.sin(n*.6))*52*Math.sin(n/32*Math.PI))+'px;animation-delay:-'+n*.12+'s"></i>'
+let lang,key,peer,on=false,busy=false,playing=false,rec,trained,queue=[],ctx,stream,epoch=0
+async function api(a,data={}){
+ try{return await (await fetch('/'+a,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,lang,key,gender:$('gender').value,...data})})).json()}catch{return {error:'Connection lost. Check host.'}}
+}
+function stop(){epoch++;rec?.abort();rec=null;stream?.getTracks().forEach(t=>t.stop());stream=null;$('wave').className=''}
+function toggle(value){on=value;stop();$('mic').textContent=on?'Mute microphone':'Start microphone';say(on?'Preparing microphone…':'Microphone off');listen()}
+let blocked=false,resetBlock,waiting=false,waitTimer
+const channel=new BroadcastChannel('lughacare-playback')
+channel.onmessage=({data})=>{
+ if(data.room!==key)return
+ clearTimeout(resetBlock)
+ if(data.active){blocked=true;stop();if(on)say('Partner audio playing…')}
+ resetBlock=setTimeout(()=>{blocked=false;waiting=false;clearTimeout(waitTimer);listen()},data.active?90000:1100)
+}
+function listen(){
+ if(blocked||waiting)return
+ if(!on||!peer||busy||playing||rec||stream)return
+ if(trained&&lang==='ur')return capture(++epoch)
+ let R=window.SpeechRecognition||window.webkitSpeechRecognition
+ if(!R){toggle(false);return say('Use Chrome or type below.')}
+ let r=rec=new R();r.lang=locales[lang]
+ r.onstart=()=>{if(rec===r){say('Listening…');$('wave').className='active'}}
+ r.onresult=e=>{if(rec===r)submitTurn({text:e.results[0][0].transcript})}
+ r.onerror=e=>{if(rec===r&&!['aborted','no-speech'].includes(e.error)){toggle(false);say('Mic: '+e.error+'. Check Chrome permissions and internet.')}}
+ r.onend=()=>{if(rec===r){rec=null;setTimeout(listen,350)}}
+ r.start()
+}
+async function capture(token){
+ try{
+ let s=await navigator.mediaDevices.getUserMedia({audio:true})
+ if(token!==epoch){s.getTracks().forEach(t=>t.stop());return}
+ stream=s
+ let analyser=ctx.createAnalyser();ctx.createMediaStreamSource(s).connect(analyser)
+ let m=new MediaRecorder(s),chunks=[],buf=new Float32Array(analyser.fftSize),start=Date.now(),last=0
+ m.ondataavailable=e=>chunks.push(e.data)
+ m.onstop=()=>{if(token!==epoch)return;stop();if(!last)return listen()
+ let f=new FileReader();f.onload=()=>submitTurn({audio:f.result.split(',')[1]});f.readAsDataURL(new Blob(chunks))}
+ m.start();say('Listening • Whisper');$('wave').className='active'
+ let timer=setInterval(()=>{if(token!==epoch)return clearInterval(timer)
+ analyser.getFloatTimeDomainData(buf);let now=Date.now()
+ if(Math.sqrt(buf.reduce((a,b)=>a+b*b,0)/buf.length)>.021)last=now
+ if((last&&now-last>950)||now-start>14000){clearInterval(timer);m.stop()}},80)
+ }catch{toggle(false);say('Check microphone permissions.')}
+}
+function card(v,mine){
+ $('hint').hidden=true
+ let a=document.createElement('article');a.className=mine?'mine':''
+ a.innerHTML='<small></small><p dir=auto></p><details><summary>Original</summary><div dir=auto></div></details>'
+ a.firstChild.textContent=mine?'YOU · SENT':'PARTNER';a.children[1].textContent=v.out;a.querySelector('div').textContent=v.original
+ a.querySelector('details').open=mine
+ if(!mine){let b=document.createElement('button');b.textContent='▶ Replay';b.onclick=()=>play(v);a.append(b);play(v)}
+ $('feed').append(a);$('feed').scrollTop=$('feed').scrollHeight
+}
+async function play(v){
+ if(v)queue.push(v)
+ if(playing||!queue.length)return
+ playing=true;stop();let x=queue.shift()
+ channel.postMessage({room:key,active:true})
+ await new Promise(resolve=>setTimeout(resolve,350))
+ try{if(!x.audio)throw Error()
+ let player=new Audio('data:audio/mpeg;base64,'+x.audio)
+ player.preservesPitch=true;player.playbackRate=.9
+ await new Promise((done,fail)=>{player.onended=done;player.onerror=fail;player.play().catch(fail)})
+ }catch{let voice=speechSynthesis.getVoices().find(z=>z.lang.startsWith(lang))
+ if(voice){let u=new SpeechSynthesisUtterance(x.out);u.voice=voice;await new Promise(done=>{u.onend=u.onerror=done;speechSynthesis.speak(u)})}
+ else say('Voice unavailable. Read caption.')}
+ channel.postMessage({room:key,active:false})
+ setTimeout(()=>{playing=false;if(queue.length)play();else listen()},450)
+}
+async function submitTurn(data){
+ if(busy)return
+ if(on&&localStorage.getItem('lc-'+key+'-'+peer)&&lang!==peer){
+ waiting=true;clearTimeout(waitTimer);waitTimer=setTimeout(()=>{waiting=false;listen()},90000)
+ }
+ busy=true;stop();say('Translating…');$('send').disabled=true
+ let v=await api(data.audio?'clip':'send',data)
+ busy=false;$('send').disabled=!peer
+ if(v.error){waiting=false;toggle(false);say(v.error);return}
+ card(v,true);say('Delivered');listen();return true
+}
+async function poll(){
+ let v=await api('poll')
+ if(v.error){peer=null;toggle(false);say(v.error);$('presence').textContent='DISCONNECTED'}
+ else{
+ if(peer&&!v.peer)toggle(false)
+ peer=v.peer;$('presence').textContent=peer?'● CONNECTED':'WAITING FOR PARTNER'
+ $('route').textContent=names[lang]+' ⇄ '+(names[peer]||'…')
+ $('titleText').textContent=peer?'Call connected':'Room open'
+ v.messages.forEach(x=>card(x,false))}
+ $('mic').disabled=!peer;$('send').disabled=!peer||busy;setTimeout(poll,650)
+}
+$('join').onclick=async()=>{
+ ctx=new AudioContext();ctx.resume();lang=$('language').value;key=$('code').value.trim()
+ let v=await api('join');if(v.error)return say(v.error)
+ localStorage.setItem('lc-'+key+'-'+lang,id)
+ trained=v.trained;$('engine').textContent=trained&&lang==='ur'?'Custom Urdu Whisper':'Browser speech recognition'
+ $('setup').hidden=true;$('controls').hidden=false;say('Microphone off');poll()
+}
+$('mic').onclick=()=>toggle(!on)
+$('end').onclick=()=>{toggle(false);api('leave').finally(()=>location.reload())}
+window.addEventListener('pagehide',()=>{localStorage.removeItem('lc-'+key+'-'+lang);if(key)navigator.sendBeacon('/leave',new Blob([JSON.stringify({key,id,lang})],{type:'application/json'}))})
+document.querySelector('form').onsubmit=async e=>{e.preventDefault();let text=$('msg').value;if(text.trim()&&await submitTurn({text}))$('msg').value=''}
+</script></html>

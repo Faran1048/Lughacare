@@ -1,0 +1,247 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>LughaCare | Support studio</title><link rel=stylesheet href="/studio.css">
+<main><aside id=side><strong><span class=logo data-icon=wave></span>LughaCare</strong>
+<button id=clear data-icon=plus>New conversation</button>
+<a href="/" data-icon=phone>Live translation</a>
+<button id=requests data-icon=calendar>My requests</button>
+<button id=help data-icon=person>Ask a person</button>
+<small class=caption>RECENT CHATS</small><div id=recent></div>
+<footer><button id=staff data-icon=inbox>Staff inbox</button><button id=prefs data-icon=settings>Voice & chat settings</button>
+<p>Demo workspace · Sample data only</p></footer></aside>
+<div class=work><header><div><button id=menu aria-label="Toggle sidebar" data-icon=menu></button><span class=dot></span><select id=shop aria-label="Choose business"><option value=salon>Noor Salon</option></select></div>
+<button id=languageBtn title="Language and voice settings" data-icon=globe><span id=languageLabel>Auto · اردو</span></button></header>
+<section id=studio class=empty><h2 id=brand></h2>
+<div id=hero><div id=wave aria-hidden=true></div><h1>How can I <span>help you?</span></h1><p id=intro>Ask a question in Urdu, English or German.</p><nav id=chips></nav></div>
+<div id=feed role=log aria-label="Support conversation"></div><div id=panel hidden></div><div id=note role=status></div>
+<form id=compose><input id=msg dir=auto autocomplete=off aria-label="Your question" placeholder="Ask about services, prices or bookings…" maxlength=400 required>
+<label class=tiny><input type=checkbox checked id=sound> Speak replies</label>
+<button type=button id=mic data-icon=mic>Speak</button><button class=primary id=send data-icon=up aria-label=Send></button></form>
+<p class=fine>Voice uses online services. Keep private and medical details out of chat.</p></section></div></main>
+<dialog id=settings><button class=close aria-label=Close>×</button><h2>Voice & chat settings</h2>
+<label for=lang>Answer language</label><select id=lang><option value=auto>Auto · match message</option><option value=ur>اردو • Urdu</option><option value=en>English</option><option value=de>Deutsch</option></select>
+<label for=spoken>Microphone language</label><select id=spoken><option value=ur>اردو • Urdu</option><option value=en>English</option><option value=de>Deutsch</option></select>
+<label for="gender">Voice you hear</label><select id="gender"><option value="female">Female</option><option value="male">Male</option></select>
+<button type="button" id="previewVoice" style="font-size:14px;padding:9px 14px;margin:6px 0">▷ Preview voice</button>
+<div id="voiceInfo" role="status" style="font-size:13px;margin-bottom:10px">If unavailable, playback uses a default voice.</div><label><input id=smart type=checkbox checked> Use local Llama for follow-up questions</label><p class=tiny>Uses the business guide directly if Ollama is unavailable. Recent chats stay in this browser tab until closed.</p><button class="primary close">Done</button></dialog>
+<script>
+{
+ const el=id=>document.getElementById(id),g=el('gender'),btn=el('previewVoice'),info=el('voiceInfo')
+ const pref='lc.voice.'+location.pathname
+ g.value=localStorage.getItem(pref)==='male'?'male':'female'
+ let player
+ g.onchange=()=>{player?.pause();localStorage.setItem(pref,g.value);info.textContent='Voice saved on this device.'}
+ btn.onclick=async()=>{
+ player?.pause();btn.disabled=true;info.textContent='Preparing preview…'
+ const lang=el('language')?.value||(el('lang').value==='auto'?el('spoken').value:el('lang').value)
+ const gender=g.value
+ try{
+ const r=await fetch('/voice/preview',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({gender,lang})})
+ const v=await r.json()
+ if(!v.audio)throw Error()
+ if(g.value!==gender)return
+ player=new Audio('data:audio/mpeg;base64,'+v.audio);await player.play()
+ info.textContent='Preview · '+gender+' · '+lang.toUpperCase()
+ }catch{info.textContent='Voice unavailable. Check your connection and retry.'}finally{btn.disabled=false}
+ }
+}
+</script>
+<dialog id=history><button class=close aria-label=Close>×</button><h2>My requests & replies</h2><button id=refresh>Refresh</button><div id=rows></div></dialog>
+<dialog id=owner><button class=close aria-label=Close>×</button><h2>Staff inbox</h2><p>Host only · Respond in the language on the request.</p><form id=login><input id=password type=password placeholder="Private staff key" aria-label="Private staff key" required><button>Load inbox</button><button type=button id=logout>Lock</button></form><p id=staffNote role=status></p><div id=tickets></div></dialog>
+<script>
+
+const $=id=>document.getElementById(id),token=localStorage.deskToken ||=crypto.randomUUID(),locale={ur:'ur-PK',en:'en-US',de:'de-DE'}
+let profiles,ctx=null,last='ur',audio,rec,seq=0,voiceSeq=0,busy=false
+const pick=(l,a,b,c)=>({en:a,ur:b,de:c})[l],note=t=>$('note').textContent=t
+const node=(tag,text)=>{let e=document.createElement(tag);e.textContent=text;e.dir='auto';return e}
+function btn(t,fn){let e=node('button',t);e.type='button';e.onclick=async()=>{e.disabled=true;try{await fn()}catch(err){note(err.message)}finally{e.disabled=false}};return e}
+async function api(op,d={}){
+ const r=await fetch('/desk/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token,shop:$('shop').value,op,...d})})
+ if(!r.ok)throw Error(({403:'Check staff key and use the host laptop.',409:'Availability changed. Refresh and try again.',429:'Request limit reached. Check pending requests.'})[r.status]||'Request failed. Please retry.')
+ return r.json()
+}
+function silence(){voiceSeq++;audio?.pause();speechSynthesis.cancel()}
+async function speak(text,lang){
+ silence();let n=voiceSeq
+ note('Preparing voice…')
+ try{let v=await api('voice',{text,lang,gender:$('gender').value});if(n!==voiceSeq)return
+ if(!v.audio)throw Error()
+ audio=new Audio('data:audio/mpeg;base64,'+v.audio);audio.playbackRate=.94
+ audio.onended=()=>{if(n===voiceSeq)note('Ready')};await audio.play();note('Playing reply…')
+ }catch{if(n!==voiceSeq)return
+ let v=speechSynthesis.getVoices().find(x=>x.lang.startsWith(lang))
+ if(!v)return note('Voice unavailable. Use Replay or read the reply.')
+ let u=new SpeechSynthesisUtterance(text);u.voice=v;u.onend=()=>note('Ready');speechSynthesis.speak(u);note('Playing reply…')}
+}
+function card(t,mine,l,source){
+ save(t,mine,l,source)
+ let a=node('article','');if(mine)a.className='mine'
+ a.append(node('small',mine?'YOU':$('shop').selectedOptions[0].text+' · '+l.toUpperCase()+' · '+(source||'Front desk')),node('p',t))
+ if(!mine)a.append(btn('▶ Replay',()=>speak(t,l)),btn('Stop',()=>{silence();note('Ready')}))
+ $('feed').append(a);$('feed').scrollTop=$('feed').scrollHeight
+}
+function hide(){ $('panel').hidden=true;$('panel').replaceChildren() }
+function reset(){
+ seq++;rec?.abort();silence();ctx=null;hide();note('Ready');$('msg').value='';$('feed').replaceChildren();$('rows').replaceChildren();$('tickets').replaceChildren();$('brand').textContent=profiles[$('shop').value].name
+ last=$('lang').value==='auto'?$('spoken').value:$('lang').value
+ thread={id:crypto.randomUUID(),shop:$('shop').value,items:[]};$('studio').classList.add('empty');$('side').classList.remove('open');sidebar();$('intro').textContent='Ask '+profiles[thread.shop].name+' in Urdu, English or German.';note('')
+ // card(pick(last,'Welcome! Ask about services, hours or an appointment.','خوش آمدید! سروس، قیمت یا بکنگ کے بارے میں پوچھیں۔','Willkommen! Fragen Sie nach Leistungen, Öffnungszeiten oder einem Termin.'),false,last)
+ $('history').open=false
+}
+async function ask(t,voice=false){
+ if(!t.trim()||busy)return
+ rec?.abort();busy=true;$('send').disabled=true;silence();hide();card(t,true);note('Checking business FAQ…');let s=seq
+ try{
+ let lang=$('lang').value
+ let direct=/^(services|hours|book|human|خدمات|اوقات|بکنگ|عملہ|leistungen|öffnungszeiten|termin|mitarbeiter)$/i.test(t.trim())||(/price|how much|کتنے|قیمت|kostet/i.test(t)&&!/\band\b|اور|\bund\b/i.test(t))
+ let v=await api('ask',{text:t,smart:!direct&&$('smart').checked,turns:thread.items.slice(-7,-1).map(({mine,t})=>({mine,t:t.slice(0,260)})),context:ctx,lang:lang==='auto'&&voice?$('spoken').value:lang})
+ if(s!==seq)return
+ last=v.lang;ctx=v.service??ctx;card(v.text,false,last,v.source);note('Ready');if($('sound').checked)speak(v.text,last)
+ if(v.intent==='booking')await booking(s)
+ if(v.intent==='history')await historyList()
+ if(v.intent==='handoff'){
+ let p=$('panel');p.hidden=false;let q=node('input','');q.value=t;q.maxLength=400;q.setAttribute('aria-label','Question for staff')
+ p.append(q,btn(pick(last,'Send to staff','عملے کو بھیجیں','An Team senden'),()=>create({kind:'question',text:q.value})),btn('× Close',hide))}
+ }catch(e){note(e.message);$('msg').value=t}finally{busy=false;$('send').disabled=false}
+}
+async function booking(s){
+ let data=await api('list');if(s!==seq)return
+ let p=$('panel'),svc=node('select',''),slot=node('select','')
+ svc.setAttribute('aria-label','Service');slot.setAttribute('aria-label','Time in Pakistan')
+ profiles[$('shop').value].services.forEach((a,j)=>svc.add(new Option(pick(last,...a)+' · Rs '+a[3],j)))
+ svc.selectedIndex=ctx??0
+ data.slots.forEach(x=>slot.add(new Option(x+' PKT',x)))
+ p.hidden=false;p.append(svc,slot,data.slots.length?btn(pick(last,'Request appointment','درخواست بھیجیں','Termin anfragen'),()=>create({kind:'booking',slot:slot.value,service:+svc.value})):node('p','No slots this week'),btn('× Close',hide))
+ p.scrollIntoView({block:'nearest'})
+}
+async function create(d){
+ let v=await api('create',{...d,lang:last});hide();render(v.rows);show('history')
+ let t=pick(last,'Request sent. Check My requests for a staff reply.','درخواست بھیج دی گئی ہے۔ جواب کے لیے اپنی درخواستیں دیکھیں۔','Anfrage gesendet. Die Antwort erscheint unter My requests.')
+ card(t,false,last);if($('sound').checked)speak(t,last)
+}
+function render(rows){
+ $('rows').replaceChildren()
+ if(!rows.length)$('rows').append(node('p','No requests yet.'))
+ for(let r of rows){
+ let a=node('article','');a.append(node('small',r.state.toUpperCase()+' · '+r.id.slice(-6)),node('p',r.detail))
+ if(r.reply)a.append(node('p',r.reply),btn('▶ Staff reply',()=>speak(r.reply,r.lang)))
+ if(['confirmed','requested'].includes(r.state))a.append(btn(pick(r.lang,'Cancel','منسوخ کریں','Stornieren'),async()=>{if(confirm('Cancel this request?'))render((await api('cancel',{id:r.id})).rows)}))
+ $('rows').append(a)}
+}
+async function historyList(){let s=seq,v=await api('list');if(seq===s){render(v.rows);show('history')}}
+$('refresh').onclick=()=>historyList().catch(e=>note(e.message))
+let useWhisper=false
+async function localVoice(audio){
+ const res=await fetch('/voice/urdu',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({audio})})
+ if(!res.ok)throw Error('Whisper unavailable')
+ return res.json()
+}
+localVoice().then(v=>{useWhisper=v.available}).catch(()=>{})
+async function recordUrdu(){
+ let stream,turn=seq
+ $('mic').disabled=true
+ try{
+  stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true}})
+  if(turn!==seq){stream.getTracks().forEach(t=>t.stop());return}
+  const r=new MediaRecorder(stream),parts=[]
+  rec={stop:()=>{if(r.state==='recording')r.stop()},abort:()=>{turn=-1;if(r.state==='recording')r.stop()}}
+  r.ondataavailable=e=>parts.push(e.data)
+  let timer
+  r.onstop=async()=>{
+   clearTimeout(timer);stream.getTracks().forEach(t=>t.stop())
+   rec=null;$('mic').textContent='Speak';$('mic').className=''
+   if(turn!==seq)return
+   note('Transcribing with Urdu Whisper…');busy=true;$('send').disabled=true
+   let text
+   try{
+    const bytes=new Uint8Array(await new Blob(parts).arrayBuffer())
+    let raw=''
+    for(let i=0;i<bytes.length;i+=8192)raw+=String.fromCharCode(...bytes.subarray(i,i+8192))
+    text=(await localVoice(btoa(raw))).text
+   }catch{useWhisper=false}
+   finally{busy=false;$('send').disabled=false}
+   if(turn!==seq)return
+   if(text)ask(text,true)
+   else note(useWhisper?'No speech detected. Try again.':'Whisper unavailable. Tap Speak to retry with Chrome.')
+  }
+  r.start();timer=setTimeout(()=>{if(r.state==='recording')r.stop()},15000)
+  $('mic').textContent='Stop';$('mic').className='active';note('Urdu Whisper · Speak, then press Stop (15 seconds max)')
+ }catch{stream?.getTracks().forEach(t=>t.stop());rec=null;note('Check microphone permissions.')}
+ finally{$('mic').disabled=false}
+}
+$('mic').onclick=()=>{
+ if(busy)return
+ if(rec){rec.stop();return}
+ if(useWhisper&&$('spoken').value==='ur'){silence();return recordUrdu()}
+ silence();let R=window.SpeechRecognition||window.webkitSpeechRecognition
+ if(!R)return note('Use Chrome for voice or type below.')
+ let r=rec=new R(),s=seq;r.lang=locale[$('spoken').value]
+ r.onstart=()=>{note('Listening…');$('mic').textContent='Stop';$('mic').className='active'}
+ r.onresult=e=>{if(s===seq){rec=null;ask(e.results[0][0].transcript,true)}}
+ r.onerror=e=>{if(e.error!=='aborted')note('Mic: '+e.error+'. Try again or type.')}
+ r.onend=()=>{if(rec===r)rec=null;$('mic').textContent='◉ Speak';$('mic').className='';if($('note').textContent==='Listening…')note('Try speaking again.')}
+ r.start()
+}
+$('compose').onsubmit=e=>{e.preventDefault();if(!busy){ask($('msg').value);$('msg').value=''}}
+$('sound').onchange=()=>{silence();note('Ready')}
+$('clear').onclick=$('shop').onchange=reset
+$('lang').onchange=()=>{if($('lang').value!=='auto')$('spoken').value=$('lang').value;languages()}
+$('staff').onclick=()=>{show('owner');$('owner').scrollIntoView();$('password').focus()}
+$('logout').onclick=()=>{$('password').value='';$('tickets').replaceChildren();$('owner').close()}
+async function staff(d){
+ let s=seq
+ try{let v=await api(d?'update':'staff',{password:$('password').value,...d});if(s!==seq)return
+ $('staffNote').textContent=v.rows.length+' requests · '+$('brand').textContent;$('tickets').replaceChildren()
+ for(let r of v.rows){
+ let a=node('article','');a.append(node('small',[r.lang,r.state,r.id.slice(-6)].join(' · ').toUpperCase()),node('p',r.detail),node('p',r.reply))
+ if(r.state==='requested'){let input=node('input','');input.placeholder='Reply in '+r.lang;input.maxLength=400
+ a.append(input);for(let state of r.kind==='question'?['answered']:['confirmed','declined'])a.append(btn(({answered:'Send reply',confirmed:'Confirm',declined:'Decline'})[state],()=>staff({state,id:r.id,text:input.value})))}
+ $('tickets').append(a)}
+ }catch(e){$('staffNote').textContent=e.message}}
+$('login').onsubmit=e=>{e.preventDefault();staff()}
+const icons={
+wave:'M3 10v4M7 6v12M12 3v18M17 7v10M21 10v4',plus:'M12 4v16M4 12h16',menu:'M3 6h18M3 12h18M3 18h18',up:'M12 20V4m-7 7 7-7 7 7',phone:'M5 3h4l2 5-3 2q2 4 6 6l2-3 5 2v4q0 3-5 2Q5 18 3 7q-1-4 2-4Z',calendar:'M4 5h16v16H4zM4 10h16M8 3v4m8-4v4M8 15h3',inbox:'M3 14 6 4h12l3 10v6H3zM3 14h6l2 2h2l2-2h6',person:'M8 8a4 4 0 1 0 8 0 4 4 0 1 0-8 0M4 21q0-7 8-7t8 7',settings:'M3 7h6m4 0h8M3 17h10m4 0h4M9 5h4v4H9zM13 15h4v4h-4z',globe:'M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0M2 12h20M12 2q-8 10 0 20 8-10 0-20',mic:'M9 5a3 3 0 0 1 6 0v7a3 3 0 1 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v4',tag:'M3 3h9l10 10-9 9L3 12zM8 8h.3',clock:'M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0M12 6v6l4 2'}
+function icon(el,key){el.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons[key]+'"/></svg>')}
+document.querySelectorAll('[data-icon]').forEach(e=>icon(e,e.dataset.icon))
+for(let j=-21;j<=21;j++){
+ let bar=node('i','');bar.style.height=(6+Math.exp(-j*j/170)*(17+54*Math.pow(Math.cos(j*.66),2)))+'px';bar.style.background='hsl('+(246+j*2)+' 78% '+(61+Math.abs(j)*1.2)+'%)';$('wave').append(bar)}
+let threads=JSON.parse(sessionStorage.getItem('lcThreads')||'[]'),thread,restoring=false
+function sidebar(){
+ $('recent').replaceChildren()
+ for(let item of threads){
+ let b=btn(item.items[0].t,()=>{if(busy)return;diskOpen(item)})
+ b.title=profiles[item.shop].name+' · '+item.items[0].t
+ if(item.id===thread?.id)b.className='chosen'
+ $('recent').append(b)}
+ if(!threads.length)$('recent').append(node('p','Your chats will appear here.'))
+}
+function diskOpen(item){
+ $('shop').value=item.shop;reset();thread=item;ctx=item.ctx;restoring=true
+ for(let row of item.items)card(row.t,row.mine,row.l,row.source)
+ restoring=false;sidebar()
+}
+function save(t,mine,l,source){
+ $('studio').classList.remove('empty')
+ if(restoring)return
+ thread.items.push({t,mine,l,source});thread.ctx=ctx
+ threads=[thread,...threads.filter(x=>x.id!==thread.id)].slice(0,12)
+ try{sessionStorage.setItem('lcThreads',JSON.stringify(threads))}catch{}
+ sidebar()
+}
+function show(id){$('side').classList.remove('open');if(!$(id).open)$(id).showModal()}
+$('menu').onclick=()=>$('side').classList.toggle('open')
+document.querySelector('.work').addEventListener('click',e=>{if(!e.target.closest('#menu'))$('side').classList.remove('open')})
+document.querySelectorAll('.close').forEach(e=>e.onclick=()=>e.closest('dialog').close())
+$('owner').onclose=()=>{$('password').value='';$('tickets').replaceChildren();$('staffNote').textContent=''}
+$('prefs').onclick=$('languageBtn').onclick=()=>show('settings')
+function languages(){$('languageLabel').textContent=({'auto':'Auto',ur:'اردو',de:'DE',en:'EN'})[$('lang').value]+' · '+({ur:'اردو',en:'EN',de:'DE'})[$('spoken').value]}
+$('spoken').onchange=languages
+$('help').onclick=()=>{$('side').classList.remove('open');ask('Human')}
+$('requests').onclick=()=>historyList().catch(e=>note(e.message))
+
+
+api('init').then(v=>{
+ profiles=v.shops;$('shop').replaceChildren()
+ for(let [id,b] of Object.entries(profiles))$('shop').add(new Option(b.name,id))
+ for(let q of ['Services','Hours','Book'])$('chips').append(btn(({Services:'Explore services & prices',Hours:'Check opening hours',Book:'Book an appointment'})[q],()=>ask(pick($('lang').value==='auto'?$('spoken').value:$('lang').value,q,({Services:'خدمات',Hours:'اوقات',Location:'پتہ',Book:'بکنگ',Human:'عملہ'})[q],({Services:'Leistungen',Hours:'Öffnungszeiten',Location:'Adresse',Book:'Termin',Human:'Mitarbeiter'})[q]))))
+ ;[...$('chips').children].forEach((e,i)=>icon(e,['tag','clock','calendar'][i]));$('shop').value='salon';reset()
+}).catch(e=>note(e.message))
+</script></html>

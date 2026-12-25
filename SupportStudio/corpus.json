@@ -1,0 +1,11 @@
+{
+  "clips": {
+    "test": 4031,
+    "train": 5324,
+    "validation": 42418
+  },
+  "unique_nonempty_client_ids": 295,
+  "pool_ids": 179,
+  "test_ids": 202,
+  "shared_ids": 86
+}

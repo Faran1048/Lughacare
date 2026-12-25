@@ -10,3 +10,10 @@ venv/
 *.wav
 *.ogg
 .DS_Store
+
+# Local LughaCare runtime and training data
+SupportStudio/dataset/
+SupportStudio/.phone/
+SupportStudio/*.sqlite*
+SupportStudio/*/resume.pt
+SupportStudio/*/*.log
