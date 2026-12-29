@@ -1,0 +1,202 @@
+﻿id,category,urdu_text,english_meaning
+S001,booking,مجھے کل کے لیے اپائنٹمنٹ چاہیے۔,I need an appointment for tomorrow.
+S002,booking,کیا آج شام کوئی ٹائم خالی ہے؟,Is there any free slot this evening?
+S003,booking,جمعہ کی صبح کا ٹائم بُک کر دیں۔,Please book a slot for Friday morning.
+S004,booking,پلیز، میرا نام لسٹ میں لکھ دیں۔,Please put my name on the list.
+S005,booking,اگلے ہفتے پیر کو کس ٹائم آ سکتے ہیں؟,What time can I get on Monday next week?
+S006,booking,مجھے دو لوگوں کے لیے بکنگ کروانی ہے۔,I need to make a booking for two people.
+S007,booking,کیا فون پر اپائنٹمنٹ لے سکتے ہیں؟,Can an appointment be made by phone?
+S008,booking,مجھے سب سے جلدی والا خالی ٹائم بتا دیں۔,Tell me the earliest free slot.
+S009,booking,کیا ہفتے کو بھی اپائنٹمنٹ مل جاتی ہے؟,Are appointments available on Saturdays too?
+S010,booking,میرا ٹائم شام پانچ بجے رکھ دیں۔,Please set my time for five in the evening.
+S011,booking,کیا آپ میری بکنگ کنفرم کر سکتے ہیں؟,Can you confirm my booking?
+S012,booking,مجھے ایک ہی دن میں دو سروسز کروانی ہیں۔,I need two services on the same day.
+S013,booking,کیا بچوں کے لیے الگ ٹائم ہوتا ہے؟,Is a separate time set aside for children?
+S014,booking,اپائنٹمنٹ پر آتے ہوئے مجھے کیا ساتھ لانا ہوگا؟,Tell me what I need to bring for the appointment.
+S015,booking,کیا بکنگ کے لیے پہلے کچھ پیسے دینے پڑتے ہیں؟,Do I have to pay in advance to book?
+S016,booking,میرا دوست بھی میرے ساتھ آئے گا۔,A friend will come with me too.
+S017,booking,کیا اپائنٹمنٹ کا میسج مجھے موبائل پر آ جائے گا؟,Will I get the appointment message on my mobile?
+S018,booking,مجھے ڈاکٹر صاحب سے ملنے کے لیے ٹائم چاہیے۔,I need a time to see the doctor.
+S019,booking,کیا آج کوئی ایمرجنسی ٹائم مل سکتا ہے؟,Can an urgent slot be found today itself?
+S020,booking,میرا نمبر آپ کے پاس پہلے سے موجود ہے۔,My number is in your records.
+S021,booking,کیا آپ مجھے میری بکنگ کی تفصیل بتا سکتے ہیں؟,Can I get the details of my booking?
+S022,booking,جو پہلی بار آ رہے ہوں، ان کے لیے کیا طریقہ ہے؟,What is the procedure for first-time visitors?
+S023,booking,اتوار کے علاوہ میرا کوئی بھی دن چل جائے گا۔,Any day except Sunday is fine for me.
+S024,booking,پلیز، مجھے وقت پر آنے کی یاد دہانی بھیج دیں۔,Please send a reminder to come on time.
+S025,booking,کیا آپ کے پاس آن لائن بکنگ کی سہولت بھی ہے؟,Do you have online booking?
+S026,hours,آپ کی دکان کتنے بجے کھلتی ہے؟,What time does your shop open?
+S027,hours,آپ لوگ شام کو کتنے بجے دکان بند کرتے ہیں؟,What time do you close in the evening?
+S028,hours,کیا آپ جمعے کو بھی کھلے ہوتے ہیں؟,Are you open on Fridays too?
+S029,hours,عید پر آپ کی دکان کے اوقات کیا ہوں گے؟,What will your hours be on Eid days?
+S030,hours,کیا آج آپ کی دکان کھلی ہے؟,Are you open today?
+S031,hours,کیا آپ دوپہر میں دکان بند رکھتے ہیں؟,Are you closed at noon?
+S032,hours,رمضان میں آپ کی دکان کتنے بجے کھلتی اور بند ہوتی ہے؟,What are your working hours in Ramadan?
+S033,hours,کیا آپ رات کو دیر تک کھلے رہتے ہیں؟,Do you work late at night?
+S034,hours,آج آپ کا اسٹاف کتنے بجے تک موجود ہوگا؟,Until what time will your staff be present today?
+S035,hours,آپ کی ہفتہ وار چھٹی کس دن ہوتی ہے؟,Which day is the weekly day off?
+S036,hours,کیا آپ سرکاری چھٹی والے دن بھی کھلے ہوتے ہیں؟,Are you open on public holidays?
+S037,hours,آج کس وقت رش کم ہوتا ہے؟,Tell me when it is less crowded today.
+S038,hours,کیا ڈاکٹر صاحب ابھی کلینک میں ہیں؟,Is the doctor in the clinic right now?
+S039,hours,آج انتظار کتنی دیر کا ہوگا؟,How long will the wait be today?
+S040,hours,کیا آپ کے ہاں رات کو ایمرجنسی سروس بھی ملتی ہے؟,Do you have a night emergency service?
+S041,prices,اس سروس کے کتنے پیسے ہیں؟,How much is the fee for this service?
+S042,prices,کیا آپ نے اپنی سروسز کے ریٹس کی لسٹ بنائی ہوئی ہے؟,Are your prices written in a list?
+S043,prices,عام چیک اَپ کے کتنے پیسے ہوں گے؟,How much will a simple check-up cost?
+S044,prices,کیا آپ کارڈ سے پیمنٹ لیتے ہیں؟,Do you accept card payment?
+S045,prices,کیا آن لائن بھی پیسے بھیج سکتے ہیں؟,Can the money be sent online?
+S046,prices,پلیز، مجھے رسید دے دیں۔,Please give me a receipt.
+S047,prices,کیا کوئی ڈسکاؤنٹ مل سکتا ہے؟,Is there any concession or discount?
+S048,prices,کیا اسٹوڈنٹس کے لیے کوئی خاص ڈسکاؤنٹ ہے؟,Is there a special price for students?
+S049,prices,پورے علاج کے کتنے پیسے بنیں گے؟,What will the total cost of the entire treatment be?
+S050,prices,کیا اس قیمت میں ٹیکس بھی شامل ہے؟,Does the price include tax?
+S051,prices,مجھے پہلے ہی ریٹ بتا دیں تاکہ بعد میں کوئی مسئلہ نہ ہو۔,Tell me the price beforehand so there is no problem later.
+S052,prices,کیا قسطوں میں پیسے دے سکتے ہیں؟,Can payment be made in installments?
+S053,prices,مجھے یہ قیمت کچھ زیادہ لگ رہی ہے۔,This price seems a bit high to me.
+S054,prices,کیا آپ کے پاس کوئی سستا پیکج بھی ہے؟,Do you also have a cheaper package?
+S055,prices,انشورنس سے کتنے پیسے واپس مل جائیں گے؟,How much money will be reimbursed by insurance?
+S056,prices,کیا آپ انشورنس کارڈ قبول کرتے ہیں؟,Do you accept insurance cards?
+S057,prices,پلیز، مجھے بل کی پوری تفصیل لکھ کر دے دیں۔,Write down the bill details for me.
+S058,prices,پیسے کام ختم ہونے کے بعد دینے ہیں یا پہلے؟,Should payment be made after the work is done or before?
+S059,prices,کیا آپ کی فیس ہر بار ایک جیسی ہوتی ہے؟,Does your fee stay the same every time?
+S060,prices,مجھے ہزار روپے کے نوٹ کے کھلے چاہییں۔,I need change for a thousand rupee note.
+S061,cancel,مجھے اپنی اپائنٹمنٹ کینسل کروانی ہے۔,I need to cancel my appointment.
+S062,cancel,کیا میری اپائنٹمنٹ کل کے لیے ہو سکتی ہے؟,Can my slot be moved to tomorrow?
+S063,cancel,مجھے پہنچنے میں پندرہ منٹ دیر ہو جائے گی۔,I will be fifteen minutes late.
+S064,cancel,معاف کیجیے گا، آج میرے لیے آنا ممکن نہیں ہے۔,"Sorry, it will not be possible to come today."
+S065,cancel,کیا اپائنٹمنٹ کینسل کروانے کے بھی پیسے لگتے ہیں؟,Is there any cancellation fee?
+S066,cancel,ٹائم بدلوانے کے لیے آپ کو کب تک بتانا ہوگا؟,By when do I have to tell you to change the time?
+S067,cancel,میری پچھلی اپائنٹمنٹ کسی اور دن رکھ دیں۔,Put my previous slot on another day.
+S068,cancel,اچانک کام پڑ گیا ہے، اس لیے مجھے ٹائم بدلوانا ہوگا۔,Something came up suddenly so the time will have to change.
+S069,cancel,کیا آپ مجھے اگلے ہفتے کا کوئی دوسرا ٹائم دے سکتے ہیں؟,Can you give me another time next week?
+S070,cancel,پلیز، میری بکنگ کینسل کر دیں۔,Please delete my booking.
+S071,cancel,کیا میرے پیسے واپس مل جائیں گے؟,Will my money be refunded?
+S072,cancel,مجھ سے تاریخ غلط بتا دی گئی تھی۔,I had given the wrong date.
+S073,cancel,کیا آپ ٹائم بدلنے کا میسج بھیج دیں گے؟,Will you send a message about the time change?
+S074,cancel,بارش کی وجہ سے وقت پر پہنچنا مشکل ہوگا۔,"Because of the rain, arriving on time is difficult."
+S075,cancel,مجھے آج کے بجائے پرسوں کا ٹائم چاہیے۔,I need the day after tomorrow instead of today.
+S076,directions,آپ کی دکان کا ایڈریس کیا ہے؟,What is your shop's address?
+S077,directions,کیا آپ مجھے لوکیشن بھیج سکتے ہیں؟,Can you send me the location?
+S078,directions,مارکیٹ میں آپ کی دکان کس طرف ہے؟,Which side of the market is your shop on?
+S079,directions,کیا آس پاس گاڑی پارک کرنے کی جگہ ہے؟,Is there parking nearby?
+S080,directions,بس اسٹاپ سے آپ کا کلینک کتنی دور ہے؟,How far is your clinic from the bus stop?
+S081,directions,ہم مین روڈ پر پہنچ گئے ہیں، اب آگے کس طرف جانا ہے؟,"We have reached the main road, which way to go next?"
+S082,directions,کیا بلڈنگ میں لفٹ ہے؟,Is there a lift in the building?
+S083,directions,آپ کا آفس کس فلور پر ہے؟,Which floor is your office on?
+S084,directions,مجھے راستہ سمجھ نہیں آ رہا، پلیز بتا دیں کیسے آنا ہے؟,"I cannot understand the way, will you guide me?"
+S085,directions,آپ کی جگہ کے قریب کوئی مسجد یا بینک ہے؟,Is there a mosque or bank near your place?
+S086,directions,مجھے پہنچنے میں تقریباً بیس منٹ لگیں گے۔,It will take me about twenty minutes to arrive.
+S087,directions,کیا ٹیکسی آپ کے دروازے تک آ جاتی ہے؟,Does a taxi come up to your door?
+S088,directions,گلی کا نمبر ایک بار پھر بتا دیں۔,Tell me the street number again.
+S089,directions,اندر آنے کے لیے کون سا دروازہ استعمال کرنا ہے؟,Is there a special door to enter?
+S090,directions,کیا آپ کی جگہ تک رکشہ آسانی سے مل جاتا ہے؟,Is it easy to find a rickshaw to your place?
+S091,salon,مجھے بال کٹوانے ہیں۔,I want a haircut.
+S092,salon,بال تھوڑے چھوٹے کر دیں، زیادہ نہیں۔,Make the hair shorter but not too much.
+S093,salon,کیا آپ بالوں میں ڈائی بھی کرتے ہیں؟,Do you also color hair?
+S094,salon,مجھے لائٹ براؤن کلر پسند ہے۔,I like light brown color.
+S095,salon,فیشل کرنے میں کتنا ٹائم لگتا ہے؟,How long does a facial take?
+S096,salon,کیا آپ برائیڈل میک اَپ بھی کرتے ہیں؟,Do you also do bridal makeup?
+S097,salon,مجھے شادی کے لیے پورا پیکج چاہیے۔,I need a full package for a wedding.
+S098,salon,مہندی لگوانے کے کتنے پیسے لیں گے؟,How much will applying henna cost?
+S099,salon,کیا داڑھی بھی سیٹ کر دیں گے؟,Will beard trimming be possible?
+S100,salon,مجھے بال سیدھے کروانے ہیں۔,I want straight hair.
+S101,salon,کیا آپ کے ہاں آئل مساج بھی ہوتا ہے؟,Is there also an arrangement for hair oil massage?
+S102,salon,مجھے ناخن صاف کروانے ہیں اور نیل پالش بھی لگوانی ہے۔,I need my nails cleaned and polished.
+S103,salon,کیا خواتین کے لیے الگ سیکشن بھی ہے؟,Do you have a separate section for women?
+S104,salon,بال دھونے کے بعد خشک بھی کر دیجیے گا۔,"After washing the hair, please dry it too."
+S105,salon,یہ شیمپو مجھے سوٹ نہیں کرتا۔,This shampoo does not suit me.
+S106,salon,میری جلد حساس ہے، اس کے لیے کوئی نرم سی کریم چاہیے۔,I need a gentle cream for sensitive skin.
+S107,salon,کیا آپ آئی برو بنانے کی سروس بھی دیتے ہیں؟,Do you offer eyebrow shaping?
+S108,salon,میرے بال بہت جھڑتے ہیں، آپ کیا مشورہ دیں گے؟,"My hair falls a lot, what do you advise?"
+S109,salon,بچوں کے بال کاٹنے کے الگ چارجز ہیں؟,Is there a separate rate for a child's haircut?
+S110,salon,مجھے شادی سے پہلے ایک بار ٹرائل کروانا ہے۔,I need a trial before the wedding.
+S111,salon,کیا آپ گھر آ کر بھی سروس دیتے ہیں؟,Can you provide the service by coming to our home?
+S112,salon,پلیز، بس تھوڑے سے بال ٹرم کر دیں۔,Please do a light trim.
+S113,salon,آپ کے ہاں ہیئر اسٹائلسٹ کون ہے؟,Who is your hair stylist?
+S114,salon,مجھے بالوں کا وہی اسٹائل چاہیے جو اس تصویر میں ہے۔,I want the same style as in this picture.
+S115,salon,کیا آپ سروس کے بعد احتیاط کے بارے میں بھی بتا دیں گے؟,Will you write down instructions after the service?
+S116,clinic,میرے دانت میں بہت درد ہو رہا ہے۔,I have a lot of tooth pain.
+S117,clinic,میرے مسوڑھوں سے خون آتا ہے۔,My gums bleed.
+S118,clinic,مجھے دانتوں کی صفائی کروانی ہے۔,I need my teeth cleaned.
+S119,clinic,کیا آپ دانت بھی نکالتے ہیں؟,Do you also extract teeth?
+S120,clinic,میرے ایک دانت میں کیڑا لگ گیا ہے۔,A tooth has a cavity.
+S121,clinic,کیا فلنگ کروانے کے بعد کھانا کھا سکتے ہیں؟,Can one eat after the filling?
+S122,clinic,ٹھنڈا پانی پینے سے میرے دانت میں جھنجھناہٹ ہوتی ہے۔,Drinking cold water causes a tingling in the tooth.
+S123,clinic,کیا اس علاج میں درد ہوگا؟,Is this treatment painful?
+S124,clinic,بچوں کے دانتوں کے ڈاکٹر کب آتے ہیں؟,When does the children's dentist sit?
+S125,clinic,کیا مجھے ایکس رے بھی کروانا ہوگا؟,Will I need to have an X-ray?
+S126,clinic,دانتوں پر بریسز لگوانے کے کتنے پیسے لگیں گے؟,How much does it cost to get braces?
+S127,clinic,کیا دانت سفید کروانے کا بھی کوئی طریقہ ہے؟,Is there also a way to whiten teeth?
+S128,clinic,یہ دوا کتنے دن تک لینی ہوگی؟,For how many days will the medicine have to be taken?
+S129,clinic,اگر مجھے کسی دوا سے الرجی ہے تو کیا میں ڈاکٹر کو بتا دوں؟,"If one has an allergy to a medicine, the doctor must be told."
+S130,clinic,علاج کے بعد کتنے دن تک احتیاط کرنی ہوگی؟,For how many days must one take care after the treatment?
+S131,clinic,کیا ڈاکٹر صاحب آج میرے دانت چیک کر سکتے ہیں؟,Will the doctor be able to examine the tooth today?
+S132,clinic,مجھے اپنے بچے کو ڈینٹسٹ کے پاس لے کر جانا ہے۔,The child has to be taken to the dentist.
+S133,clinic,دن میں دو بار برش کرنا ضروری ہے۔,Brushing twice daily is necessary.
+S134,clinic,کیا آپ کے کلینک میں لیڈی ڈاکٹر بھی ہیں؟,Do you have a lady doctor?
+S135,clinic,مجھے اپنی رپورٹ کی ایک کاپی چاہیے۔,I need a copy of the report.
+S136,clinic,میری اگلی اپائنٹمنٹ کب رکھیں گے؟,When should the next visit be scheduled?
+S137,clinic,دوا کھانے سے پہلے لینی ہے یا بعد میں؟,Should the medicine be taken after or before food?
+S138,clinic,آپ کے کلینک میں صفائی کا کیا انتظام ہے؟,What arrangement for cleanliness does your clinic have?
+S139,clinic,کیا ہر مریض کے بعد استعمال ہونے والے آلات جراثیم سے پاک کیے جاتے ہیں؟,Is the equipment sterilized after each patient?
+S140,clinic,پلیز، مجھے پورا علاج آسان الفاظ میں سمجھا دیں۔,Please explain the full treatment procedure to me.
+S141,complaints,مجھے اس سروس سے تسلی نہیں ہوئی۔,I was not satisfied with this service.
+S142,complaints,مجھے انتظار کرتے ہوئے کافی دیر ہو گئی ہے۔,My wait has become very long.
+S143,complaints,آپ نے جو وقت دیا تھا، اس پر کام شروع ہی نہیں ہوا۔,Work did not start at the given time.
+S144,complaints,کیا میں کسی انچارج سے بات کر سکتا ہوں؟,Can I speak to someone responsible?
+S145,complaints,مجھے اپنے پیسے واپس چاہییں۔,I want my money back.
+S146,complaints,بل میں ایک چیز غلط لکھی ہوئی ہے۔,One item in the bill is written wrong.
+S147,complaints,آپ نے جو بتایا تھا، نتیجہ اس سے مختلف ہے۔,The result is different from what you had told.
+S148,complaints,کیا آپ یہ کام دوبارہ ٹھیک کر سکتے ہیں؟,Can you fix this work again?
+S149,complaints,مجھے شکایت درج کروانی ہے۔,I need to register a complaint.
+S150,complaints,آپ کے اسٹاف کا رویہ ٹھیک نہیں تھا۔,The staff's behavior was not appropriate.
+S151,complaints,مجھے آپ کی طرف سے ابھی تک کوئی جواب نہیں ملا۔,I have not received any reply from you.
+S152,complaints,کیا آپ مجھے دوبارہ فون کر سکتے ہیں؟,Will you contact me again by phone?
+S153,complaints,آپ کی ویب سائٹ پر جو نمبر دیا ہے، وہ بند جا رہا ہے۔,The number on your website is coming up as switched off.
+S154,complaints,یہ مسئلہ پہلے بھی ایک بار ہو چکا ہے۔,This problem has happened once before.
+S155,complaints,مجھے اس مسئلے کا حل آج ہی چاہیے۔,I want its solution today itself.
+S156,polite,السلام علیکم، آپ سے ایک بات پوچھنی تھی۔,"Assalam o alaikum, I wanted to ask you something."
+S157,polite,بہت شکریہ، آپ نے میری کافی مدد کی۔,"Thank you very much, you helped me a lot."
+S158,polite,جی ہاں، یہ بالکل ٹھیک ہے۔,"Yes, this is absolutely right."
+S159,polite,نہیں، مجھے یہ نہیں چاہیے۔,"No, I do not want this."
+S160,polite,ایک منٹ رکیں، ہم چیک کر کے بتاتے ہیں۔,"Wait a minute, we will check and tell you."
+S161,polite,معاف کیجیے گا، مجھے آپ کی بات سمجھ نہیں آئی۔,"Sorry, I did not understand what you said."
+S162,polite,کیا آپ ایک بار پھر آہستہ سے بتا سکتے ہیں؟,Can you say it again slowly?
+S163,polite,جی، میری بات سمجھ آ گئی ہے، شکریہ۔,"I understood, thank you."
+S164,polite,پلیز، تھوڑی دیر انتظار کر لیں۔,Please wait a little.
+S165,polite,آپ سے بات کر کے اچھا لگا۔,It felt nice talking to you.
+S166,polite,اللہ حافظ، پھر بات ہوگی۔,"Allah Hafiz, we will meet again."
+S167,polite,کوئی بات نہیں، آپ آرام سے اپنا وقت لیں۔,"No problem, take your time."
+S168,polite,ہم آپ کو بعد میں فون کر دیں گے۔,We will call you later.
+S169,polite,جی بالکل، کنفرم ہو گیا ہے۔,"Of course, it has been confirmed."
+S170,polite,آپ کا دن اچھا گزرے۔,Have a nice day.
+S171,numbers,میرا نمبر صفر تین صفر صفر، ایک دو تین چار پانچ چھ سات ہے۔,"My number is zero three zero zero, one two three four five six seven."
+S172,numbers,میری اپائنٹمنٹ پندرہ دسمبر کو صبح گیارہ بجے ہے۔,The appointment is on the fifteenth of December at eleven in the morning.
+S173,numbers,یہ کام تین دن میں ہو جائے گا۔,This work will be completed in three days.
+S174,numbers,فیس پانچ سو پچاس روپے ہے۔,The fee is five hundred fifty rupees.
+S175,numbers,مجھے ساڑھے چار بجے کا ٹائم دے دیں۔,Give me the half past four slot.
+S176,numbers,آپ کا آرڈر نمبر دو ہزار تین سو پینتالیس ہے۔,Your order number is two thousand three hundred forty-five.
+S177,numbers,علاج کے کل بارہ ہزار روپے بنیں گے۔,The total treatment cost comes to twelve thousand rupees.
+S178,numbers,ہم آپ سے سوا دو بجے ملیں گے۔,We will meet you at quarter past two.
+S179,numbers,میری اگلی اپائنٹمنٹ اکیس جنوری کو رکھ دیں۔,Set the next meeting on the twenty-first of January.
+S180,numbers,مجھے ایک ہفتے بعد دوبارہ آنا ہے۔,I have to come again after a week.
+S181,numbers,اس کے اٹھارہ سو روپے ہیں۔,Its price is one thousand eight hundred rupees.
+S182,numbers,وہ صبح نو سے شام چھ بجے تک کھلے رہتے ہیں۔,They stay open from nine in the morning to six in the evening.
+S183,numbers,پلیز، دو بجے سے پہلے پہنچ جائیں۔,Please arrive before two.
+S184,numbers,کل کی اپائنٹمنٹ پونے بارہ بجے ہے۔,Tomorrow's time is a quarter to twelve.
+S185,numbers,اس مہینے کی تیس تاریخ کو میری چھٹی ہے۔,I have a holiday on the thirtieth of this month.
+S186,numbers,ہمیں تین لوگوں کے لیے جگہ چاہیے۔,We need a place for three people.
+S187,numbers,اس میں تقریباً پینتالیس منٹ لگیں گے۔,It will take about forty-five minutes.
+S188,numbers,چھ مہینے بعد دوبارہ چیک اَپ کروانا ہوگا۔,Another check-up will be needed after six months.
+S189,numbers,آج قیمت کل کے مقابلے میں کم ہے۔,Today the price is lower than yesterday.
+S190,numbers,میرا شناختی کارڈ نمبر لکھنے کی ضرورت نہیں ہے۔,There is no need to write my ID card number.
+S191,assistant,پلیز، میری بات کسی اسٹاف ممبر سے کروا دیں۔,Please let me talk to a human.
+S192,assistant,مجھے اپنی زبان میں جواب چاہیے۔,I want the answer in my language.
+S193,assistant,کیا یہ جواب خودکار طریقے سے دیا گیا ہے؟,Was this answer generated automatically?
+S194,assistant,پلیز، میرا میسج اسٹاف تک پہنچا دیں۔,Please pass my message to the staff.
+S195,assistant,مجھے اپنی تمام سروسز کی لسٹ بھیج دیں۔,Send me your list of services.
+S196,assistant,کیا آپ کو میری آواز صاف سنائی دے رہی ہے؟,Can you hear my voice clearly?
+S197,assistant,آواز کٹ رہی ہے، پلیز دوبارہ فون کریں۔,"The voice is breaking up, call again."
+S198,assistant,مجھے آسان الفاظ میں سمجھا دیں۔,Tell me in simple words.
+S199,assistant,کیا میں یہ بات لکھ کر بھیج دوں؟,Should I send this in writing?
+S200,assistant,آپ کے جواب کا بہت بہت شکریہ۔,Many thanks for your reply.
+S201,assistant,بس یہی پوچھنا تھا، دوبارہ شکریہ۔,"That is all I wanted to ask, thanks again."

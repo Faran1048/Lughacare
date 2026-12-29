@@ -1,0 +1,1 @@
+# Run from a test directory with playwright-core and Chrome. Supply two synthetic 48 kHz mono WAV fixtures (ur.wav, en.wav) with a second of leading silence and several seconds of trailing silence. Run node test.cjs http://127.0.0.1:8822/#ROOM with the active room link. Set RELAY=1 for the fallback test.

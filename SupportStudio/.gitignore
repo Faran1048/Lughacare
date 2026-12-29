@@ -1,0 +1,5 @@
+.mobile/
+.mobile-test/
+.hotspot/
+.hotspot-local.cmd
+*.jks

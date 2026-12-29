@@ -108,6 +108,9 @@ def install(app,voice,remote):
         t=str(d.get('text','')).strip()[:400]
         lang=detect(t,d.get('lang'))
         if op=='ask':
+            import guide
+            guided=guide.reply(t,lang,b,d.get('context'))
+            if guided:return guided
             if d.get('smart') and isinstance(d.get('turns'),list):
                 from copilot import chat
                 return chat(t,lang,b,d.get('context'),d['turns'])

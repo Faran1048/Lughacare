@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name=theme-color content="#104938"><title>LughaCare · Internet calls</title>
+<link rel=manifest href="/mobile.webmanifest"><link rel=apple-touch-icon href="/192.png"><link rel=stylesheet href="/mobile.css">
+<body><main>
+<header><img src="/192.png" alt="" width=38 height=38><b>LughaCare</b><button id=install>Install app</button></header>
+<section id=setup>
+<div class=hero><small>INTERNET CALLS</small><h1>Two languages.<br>One conversation.</h1>
+<div class=art aria-hidden=true><span>سلام</span><i></i><span>Hello</span></div></div>
+<form id=profile>
+<label for=number>Your phone number</label>
+<input id=number type=tel autocomplete=tel placeholder="+92 3XX XXXXXXX" required maxlength=19>
+<p class=sub>Room ID only · No SMS or SIM call. Your partner sees this number. A demo number works too.</p>
+<label for=language>I speak and hear</label>
+<select id=language><option value=ur>اردو · Urdu</option><option value=en>English</option><option value=de>Deutsch</option></select>
+<label for=gender>Translated voice I hear</label>
+<select id=gender><option value=female>Female</option><option value=male>Male</option></select>
+<p class=sub>Audio goes to the host laptop. Online services process text for translation and voice. Use fictional examples.</p>
+<button class=primary>Join private room →</button></form></section>
+<section id=dial hidden>
+<div class=row><small id=mine></small><button id=edit>Change</button></div>
+<div class=panel><div class=row><b id=presence>Waiting for partner</b><button id=invite>Invite ↗</button></div><button id=contact disabled>Scan the same QR on phone 2</button></div>
+<button id=alerts hidden>Enable call alerts</button>
+<label class=center for=digits>Call a room member</label><div class=row><input type=tel id=digits placeholder="+92" maxlength=19><button id=erase aria-label="Delete last digit">⌫</button></div>
+<div id=pad></div><button class=primary id=dialBtn>Call over internet</button>
+<div class=row><h3>Recent calls</h3><button id=clear>Clear</button></div><div id=history></div></section>
+<section hidden id=conversation>
+<div class="hero center"><small id=route>Connecting</small><h2 id=partner></h2><div class=art aria-hidden=true><i></i></div><b id=timer></b><p id=transport></p></div>
+<div id=ringing class=row><button class=danger id=reject>Decline</button><button class=primary id=accept>Accept</button></div>
+<button class=danger id=cancel>Cancel call</button>
+<div id=live hidden>
+<div class=row><b id=state role=status>Getting ready…</b><button id=mute>Mute</button></div>
+<div id=captions role=log aria-live=polite></div>
+<form id=send class=row><input id=message dir=auto placeholder="Type instead…" maxlength=150 required><button>Send</button></form>
+<button class=danger id=end>End call</button></div></section>
+<p id=notice role=alert></p>
+<dialog id=modal><h2 id=modalTitle></h2><p id=help></p><div id=sharing><img id=qr alt="Private invitation QR"><button class=primary id=share>Share private link</button></div><button id=close>Close</button></dialog>
+</main><script src="/mobile.js"></script></body></html>
