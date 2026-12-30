@@ -1,4 +1,8 @@
 package pk.lughacare.hotspot;
+import android.webkit.*;
+import android.content.*;
+import android.net.Uri;
+
 import android.app.*;
 import android.os.*;
 import android.graphics.*;
@@ -68,8 +72,104 @@ public class Main extends Activity {
   scroll=new ScrollView(this);scroll.setBackgroundColor(paper);scroll.setFillViewport(true);
   scroll.setOnApplyWindowInsetsListener((v,i)->{v.setPadding(i.getSystemWindowInsetLeft(),i.getSystemWindowInsetTop(),i.getSystemWindowInsetRight(),i.getSystemWindowInsetBottom());return i;});
   box=new LinearLayout(this);box.setOrientation(LinearLayout.VERTICAL);box.setPadding(dp(19),dp(12),dp(19),dp(28));scroll.addView(box);setContentView(scroll);
+  device=getPreferences(0).getString("device",device);getPreferences(0).edit().putString("device",device).apply();
+  reviewVoice=getPreferences(0).getBoolean("review",false);
   tts=new TextToSpeech(this,x->{});pair();
  }
+ boolean reviewVoice;
+ WebView board;
+ Dialog popup;
+ JSONObject boardConfig;
+ Map<String,JSONObject> appointments=new HashMap<>();
+ String reminderRef;
+ Button bookingAction;
+ String suggested="",view=""; int serviceChoice=0;
+ void review(JSONObject body){
+  note("Checking speech…");
+  request("review",body,v->{
+   String raw=v.optString("original"),guess=v.optString("suggestion",raw);
+   EditText edit=new EditText(this);edit.setText(guess);edit.setMinLines(2);edit.setTextDirection(View.TEXT_DIRECTION_FIRST_STRONG);
+   AlertDialog dialog=new AlertDialog.Builder(this).setTitle("Review speech").setMessage("Heard: "+raw+(raw.equals(guess)?"\nEdit before sending.":"\nSuggested wording below. Check names, dates and numbers.")).setView(edit)
+    .setPositiveButton("Send", (d,i)->{if(edit.getText().toString().trim().length()>0)submit("text",edit.getText().toString());else problem("Empty phrase.");})
+    .setNegativeButton("Discard",(d,i)->problem("Discarded")).setNeutralButton("Use original",(d,i)->submit("text",raw)).setOnCancelListener(d->problem("Discarded")).create();
+   if(visible){popup=dialog;dialog.show();}else problem("Please repeat.");
+  },this::problem);
+ }
+ public static class Reminder extends BroadcastReceiver{
+  public void onReceive(Context context,Intent intent){
+   NotificationManager nm=context.getSystemService(NotificationManager.class);
+   nm.createNotificationChannel(new NotificationChannel("visits","Visit reminders",NotificationManager.IMPORTANCE_HIGH));
+   Notification n=new Notification.Builder(context,"visits").setSmallIcon(context.getApplicationInfo().icon)
+    .setContentTitle("LughaCare · Demo appointment").setContentText(intent.getStringExtra("text")).setAutoCancel(true)
+    .setVisibility(Notification.VISIBILITY_PRIVATE).build();
+   try{nm.notify(intent.getDataString().hashCode(),n);}catch(SecurityException ignored){}
+  }
+ }
+ PendingIntent alarm(String ref,String msg){
+  Intent i=new Intent(this,Reminder.class).setData(Uri.parse("lughacare://visit/"+ref)).putExtra("text",msg);
+  return PendingIntent.getBroadcast(this,0,i,PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);
+ }
+ void toast(String s){Toast.makeText(this,s,Toast.LENGTH_LONG).show();}
+ void remindMe(String ref){
+  JSONObject r=appointments.get(ref);
+  if(r==null||!r.isNull("cancelled"))return;
+  if(Build.VERSION.SDK_INT>=33&&checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS)!=0){
+   reminderRef=ref;requestPermissions(new String[]{android.Manifest.permission.POST_NOTIFICATIONS},2);return;
+  }
+  if(!getSystemService(NotificationManager.class).areNotificationsEnabled()){toast("Enable notifications in app settings.");return;}
+  long time=r.optLong("starts")-1800000;
+  if(time<=System.currentTimeMillis()){toast("This visit starts in less than 30 minutes.");return;}
+  getSystemService(AlarmManager.class).setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP,time,alarm(ref,r.optString("slot")+" PKT · "+r.optString("team")));
+  toast("Reminder scheduled about 30 minutes before the visit.");
+ }
+ void boardReply(JSONObject v,String action){
+  if(board==null)return;
+  JSONArray arr=v.optJSONArray("visits");
+  if(arr!=null){
+   appointments.clear();
+   for(int i=0;i<arr.length();i++){
+    JSONObject r=arr.optJSONObject(i);String ref=r.optString("ref");
+    if(r.isNull("cancelled"))appointments.put(ref,r);
+    else getSystemService(AlarmManager.class).cancel(alarm(ref,""));
+   }
+  }
+  board.evaluateJavascript("complete("+v.toString()+","+JSONObject.quote(action)+")",null);
+ }
+ public class Bridge{
+  @JavascriptInterface public String config(){return boardConfig.toString();}
+  @JavascriptInterface public void run(String payload){
+   try{
+    JSONObject d=new JSONObject(payload);d.put("shop",shop);
+    String action=d.optString("action","list");
+    ui.post(()->{if(board!=null)request("visits",d,v->boardReply(v,action),err->boardReply(obj("error",err),action));});
+   }catch(Exception e){ui.post(()->toast("Try refreshing."));}
+  }
+  @JavascriptInterface public void remind(String ref){ui.post(()->remindMe(ref));}
+  @JavascriptInterface public void open(String link){
+   String url=link.equals("map")?"https://www.google.com/maps/search/?api=1&query=Shaukat+Khanum+Memorial+Cancer+Hospital+Johar+Town+Lahore":"https://shaukatkhanum.org.pk/contact-us/";
+   ui.post(()->{try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(url)));}catch(Exception ex){toast("No map or browser available.");}});
+  }
+ }
+ void openBoard(){
+  if(board!=null||waiting)return;
+  generation++;playing=false;stopAudio();
+  boardConfig=obj("shop",shop,"lang",lang,"view",view,"slot",suggested,"service",serviceChoice);
+  Dialog dlg=new Dialog(this,android.R.style.Theme_Material_Light_NoActionBar);
+  LinearLayout panel=new LinearLayout(this);panel.setOrientation(LinearLayout.VERTICAL);panel.setFitsSystemWindows(true);
+  Button close=new Button(this);close.setText("← Back to LughaCare");close.setOnClickListener(v->dlg.dismiss());panel.addView(close);
+  board=new WebView(this);panel.addView(board,new LinearLayout.LayoutParams(-1,0,1));
+  board.getSettings().setAllowFileAccess(false);board.getSettings().setAllowContentAccess(false);
+  board.getSettings().setBlockNetworkLoads(true);board.getSettings().setJavaScriptEnabled(true);
+  board.setWebViewClient(new WebViewClient(){public boolean shouldOverrideUrlLoading(WebView w,WebResourceRequest req){return true;}});
+  board.addJavascriptInterface(new Bridge(),"LocalDesk");
+  dlg.setContentView(panel);dlg.setOnDismissListener(d->{session++;board.destroy();board=null;});
+  try(InputStream in=getAssets().open("board.html")){
+   ByteArrayOutputStream out=new ByteArrayOutputStream();byte[] buf=new byte[8192];int n;
+   while((n=in.read(buf))!=-1)out.write(buf,0,n);
+   dlg.show();board.loadDataWithBaseURL("https://board.invalid/",out.toString("UTF-8"),"text/html","UTF-8",null);
+  }catch(IOException ex){toast("Could not load booking map.");board=null;}
+ }
+
  void pair(){
   screen("pair","Two voices.\nOne conversation.","Connect to the laptop’s hotspot network. Enter the details from Hotspot.bat on both phones.");
   label("Laptop IPv4 address");EditText host=field("192.168.43.120",InputType.TYPE_CLASS_PHONE);host.setInputType(InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_VARIATION_URI);host.setText(getPreferences(0).getString("ip",""));
@@ -87,9 +187,12 @@ public class Main extends Activity {
   Spinner l=options("I speak and hear","اردو   ·   Urdu","English");l.setSelection(lang.equals("ur")?0:1);
   Spinner g=options("Voice I hear","Female","Male");g.setSelection(voice.equals("female")?0:1);
   Runnable prefs=()->{lang=l.getSelectedItemPosition()==0?"ur":"en";voice=g.getSelectedItemPosition()==0?"female":"male";};
+  CheckBox reviewToggle=new CheckBox(this);reviewToggle.setText("Review & correct speech before sending");reviewToggle.setChecked(reviewVoice);
+  reviewToggle.setOnCheckedChangeListener((v,x)->{reviewVoice=x;getPreferences(0).edit().putBoolean("review",x).apply();});add(reviewToggle);
   button("Start a translated call",pine,()->{prefs.run();join();});
   Spinner business=options("Business assistant","Noor Salon","Smile Dental","Orbit Repairs");business.setSelection(Arrays.asList("salon","dental","repair").indexOf(shop));
   button("Ask the voice assistant",lime,()->{prefs.run();shop=new String[]{"salon","dental","repair"}[business.getSelectedItemPosition()];chat();});
+  button("Rooms, bookings & location",pine,()->{prefs.run();shop=new String[]{"salon","dental","repair"}[business.getSelectedItemPosition()];serviceChoice=0;suggested=view="";openBoard();});
   button("Change laptop",pale,this::pair);
  }
  JSONObject obj(Object... a){
@@ -175,7 +278,7 @@ public class Main extends Activity {
   },s->{if(++failures>=3){leave();note(s);}else{note(s);ui.postDelayed(this::poll,1200);}});
  }
  void leave(){
-  boolean was=polling;session++;polling=active=waiting=playing=false;call=ticket="";generation++;silence();stopAudio();
+  if(popup!=null)popup.dismiss();popup=null;boolean was=polling;session++;polling=active=waiting=playing=false;call=ticket="";generation++;silence();stopAudio();
   if(was)pool.execute(()->{try{post("leave",obj());}catch(Exception ignored){}});
   home();
  }
@@ -186,8 +289,8 @@ public class Main extends Activity {
   controls();button("End call",red,this::leave);listen();
  }
  void chat(){
-  screen("chat","Business assistant",shop.toUpperCase(Locale.US)+"   ·   Demo answers only. No real bookings or payments.");
-  controls();button("Back to home",pale,this::leave);note("Tap Speak and ask one question.");
+  screen("chat","Business assistant",shop.toUpperCase(Locale.US)+"   ·   Local demo visits only. No hospital appointments.");
+  serviceChoice=0;suggested=view="";bookingAction=button("Rooms, bookings & location",pine,this::openBoard); controls();button("Back to home",pale,this::leave);note("Tap Speak and ask one question.");
  }
  void controls(){
   mic=button(active?"Mute microphone":"Speak",lime,()->{
@@ -203,11 +306,16 @@ public class Main extends Activity {
  void submit(String key,String value){
   generation++;waiting=true;note("Sending to laptop…");
   JSONObject body=obj(key,value,"lang",lang,"gender",voice,"shop",shop,"android",true,"id",call);
+  if(key.equals("audio")&&reviewVoice){review(body);return;}
   if(active)request("turn",body,r->{ticket=r.optString("ticket");submitted=SystemClock.elapsedRealtime();note("Recognizing…");},this::problem);
   else request("assistant",body,r->{waiting=false;showReply(r,false);},this::problem);
  }
  void showReply(JSONObject v,boolean mine){
   if(v==null||log==null)return;
+  if(!active){
+   serviceChoice=v.optInt("service",0);suggested=v.optString("suggested");view=v.optString("intent");
+   bookingAction.setText(view.equals("location")?"View location & map":view.equals("visits")?"My visits · Cancel or remind":view.equals("schedule")?"Select a time & room":"Rooms, bookings & location");
+  }
   String t=v.optString("out"),orig=v.optString("original");
   TextView a=new TextView(this);a.setText((mine?"YOU":active?"PARTNER":v.optString("source"))+"\n"+orig+"\n\n"+t+"\n");a.setTextSize(17);a.setTextColor(ink);a.setBackground(bg(mine?lime:pale,16));a.setPadding(dp(15),dp(12),dp(15),dp(10));log.addView(a,0);
   if(log.getChildCount()>12)log.removeViewAt(12);
@@ -231,19 +339,20 @@ public class Main extends Activity {
  }
  void watchSpeech(){if(!playing)return;if(tts.isSpeaking())ui.postDelayed(this::watchSpeech,250);else done();}
  void listen(){
-  if(!visible||waiting||playing||(!active&&!mode.equals("chat"))||(active&&muted))return;
+  if(board!=null||!visible||waiting||playing||(!active&&!mode.equals("chat"))||(active&&muted))return;
   if(checkSelfPermission(android.Manifest.permission.RECORD_AUDIO)!=0){requestPermissions(new String[]{android.Manifest.permission.RECORD_AUDIO},1);return;}
   final int serial=++generation;
   note("Listening · Speak, then pause");
   pool.execute(()->record(serial));
  }
  public void onRequestPermissionsResult(int r,String[] p,int[] g){
+  if(r==2){if(g.length>0&&g[0]==0)remindMe(reminderRef);else toast("Reminder permission declined.");return;}
   if(g.length>0&&g[0]==0)ui.postDelayed(this::listen,350);
   else{note("Microphone permission needed. You can type instead.");if(active){muted=true;mic.setText("Retry microphone");}}
  }
  void record(int serial){
   AudioRecord recorder=null;ByteArrayOutputStream pcm=new ByteArrayOutputStream();
-  int voiced=0,quiet=0;
+  int voiced=0,quiet=0,run=0,longest=0;double ambient=100;
   try{
    int n=AudioRecord.getMinBufferSize(16000,16,2);
    recorder=new AudioRecord(MediaRecorder.AudioSource.VOICE_RECOGNITION,16000,16,2,Math.max(8192,n*2));recorder.startRecording();
@@ -251,20 +360,23 @@ public class Main extends Activity {
    while(serial==generation&&pcm.size()<384000){
     int count=recorder.read(a,0,a.length);if(count<=0)throw new IOException();
     double sum=0;for(int j=0;j<count;j++)sum+=(double)a[j]*a[j];
-    boolean loud=Math.sqrt(sum/count)>430;
+    double level=Math.sqrt(sum/count);
+    boolean loud=level>Math.max(370,ambient*2.7);
+    if(!loud&&voiced==0)ambient=ambient*.94+level*.06;
+    run=loud?run+count:0;longest=Math.max(longest,run);
     if(loud&&voiced==0){pcm.write(pre,pos,pre.length-pos);pcm.write(pre,0,pos);}
     if(loud){voiced+=count;quiet=0;}else quiet+=count;
     for(int j=0;j<count;j++){
      if(voiced>0){pcm.write(a[j]);pcm.write(a[j]>>8);}
      else{pre[pos++]=(byte)a[j];pre[pos++]=(byte)(a[j]>>8);pos%=pre.length;}
     }
-    if(voiced>0&&quiet>14400){if(voiced>=3200)break;voiced=quiet=0;pcm.reset();}
+    if(voiced>0&&quiet>14400){if(voiced>=4000&&longest>=1600)break;voiced=quiet=longest=run=0;pcm.reset();}
     if(voiced==0&&quiet>192000)break;
    }
   }catch(Exception e){ui.post(()->{if(serial==generation)note("Mic unavailable. Close other audio apps or type.");});return;}
   finally{if(recorder!=null)recorder.release();}
   if(serial!=generation)return;
-  if(voiced<3200){ui.post(()->{if(serial==generation){if(active)listen();else note("No voice detected. Tap Speak again.");}});return;}
+  if(voiced<4000||longest<1600){ui.post(()->{if(serial==generation){if(active)listen();else note("No voice detected. Tap Speak again.");}});return;}
   byte[] raw=pcm.toByteArray();
   java.nio.ByteBuffer wav=java.nio.ByteBuffer.allocate(raw.length+44).order(java.nio.ByteOrder.LITTLE_ENDIAN);
   wav.put("RIFF".getBytes()).putInt(raw.length+36).put("WAVEfmt ".getBytes()).putInt(16).putShort((short)1).putShort((short)1).putInt(16000).putInt(32000).putShort((short)2).putShort((short)16).put("data".getBytes()).putInt(raw.length).put(raw);

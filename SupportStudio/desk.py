@@ -75,11 +75,26 @@ def answer(t,lang,b,context):
 def slots(db,shop):
     start,end=shops[shop]['hours']
     used={r[0][:16] for r in db.execute("SELECT detail FROM tickets WHERE shop=? AND kind='booking' AND state IN ('requested','confirmed')",(shop,))}
+    if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='visits'").fetchone():
+        used.update(r[0] for r in db.execute('SELECT slot FROM visits WHERE shop=? AND seat=0 AND cancelled IS NULL',(shop,)))
     n=now()
     return [dt.strftime('%Y-%m-%d %H:%M') for d in range(8) for h in range(start,end)
             if (dt:=(n+timedelta(days=d)).replace(hour=h,minute=0,second=0,microsecond=0))>n and dt.weekday()!=6 and dt.strftime('%Y-%m-%d %H:%M') not in used]
 
 def install(app,voice,remote):
+    import visits
+    @app.get('/appointments')
+    def appointments():return (root/'Android/assets/board.html').read_text('utf8')
+    @app.post('/visits')
+    def board_data():
+        d=request.get_json()
+        if not re.fullmatch('[a-z0-9-]{32,64}',str(d.get('token',''))):abort(400)
+        if remote():
+            import requests
+            r=requests.post(remote()+'/visits',json=d,timeout=12)
+            return r.content,r.status_code,{'Content-Type':'application/json'}
+        return visits.schedule(d,d['token'])
+
     @app.get('/assistant')
     def assistant():
         return (root/'assistant.html').read_text(encoding='utf8')
@@ -109,6 +124,8 @@ def install(app,voice,remote):
         lang=detect(t,d.get('lang'))
         if op=='ask':
             import guide
+            action=visits.action_reply(t,lang,shop,token)
+            if action:return action
             guided=guide.reply(t,lang,b,d.get('context'))
             if guided:return guided
             if d.get('smart') and isinstance(d.get('turns'),list):

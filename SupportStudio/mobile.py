@@ -138,8 +138,8 @@ def transcript(d,src):
             if container.format.name not in ['mov,mp4,m4a,3gp,3g2,mj2','matroska,webm','wav','ogg']:raise ValueError()
             if container.duration and container.duration>22000000:raise ValueError()
         with gpu:
-            segments,_=models[src].transcribe(io.BytesIO(raw),language=src,task='transcribe',beam_size=1,vad_filter=True,condition_on_previous_text=False)
-            text=' '.join(s.text.strip() for s in segments).strip()[:150]
+            import speech_gate
+            text=speech_gate.recognize(models[src],io.BytesIO(raw),src)
     return text
 def turn(d,src,dst,gender,progress=lambda stage:None):
     text=transcript(d,src)

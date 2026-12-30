@@ -1,0 +1,153 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LughaCare · Appointments</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f0;color:#163d36;font:15px/1.5 system-ui,sans-serif}main{max-width:1060px;padding:18px;margin:auto}header,.line,.bar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}header{margin:8px 0 20px}header strong{font-size:20px;letter-spacing:-.8px}small{font-size:12px;display:block;color:#4e695f}h1,h2,p{margin:6px 0}h1{font-size:clamp(24px,4vw,36px);letter-spacing:-1px;line-height:1.2}h2{font-size:19px}button,select,input{font:inherit;font-weight:600;border:0;background:#e6eee7;color:#143e35;padding:11px;border-radius:12px;min-height:44px;max-width:100%;cursor:pointer}.primary{background:#105440;color:white}button:disabled{opacity:.55;cursor:default}.cancel{color:#963c27;background:#fbe5de}.card,dialog{background:white;border:1px solid #dae4dc;border-radius:22px;padding:18px;margin:14px 0}.banner{background:#113f35;color:white;padding:22px;border-radius:24px}.banner small{color:#cdf395}.banner button{background:#d3fa97}.bar{justify-content:flex-start}.bar label{flex:1;min-width:122px;font-size:12px}.bar select{display:block;width:100%;margin-top:4px;font-size:15px}.plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#dce8e3;border:4px solid #78988e;border-radius:19px;gap:4px;overflow:hidden;margin:14px 0}.seat{display:flex;flex-direction:column;align-items:center;background:repeating-linear-gradient(90deg,#f4f9f5 0px,#f4f9f5 26px,#edf4ee 27px);border-radius:0;position:relative;padding:14px 5px;font-size:14px;line-height:1.35}.seat svg{width:90px;max-width:90%;height:100px}.seat[data-selected=true]{box-shadow:inset 0 0 0 3px #137b5a;background:#dcf7e7}.float{display:block;box-shadow:0 3px 12px #2549301a;padding:7px;border:1px solid #bad8bc;border-radius:12px;background:white;color:#146341;min-height:46px;animation:rise .4s ease-out}.taken .float{color:#81321e;background:#fff1e8;border-color:#fac9b6}.seat small{margin:4px 0}.hall{grid-column:1/-1;padding:14px;background:#fff9ed;display:flex;align-items:center;justify-content:space-between;position:relative;font-size:13px}.hall:before{content:'';position:absolute;top:50%;left:20%;width:60%;border-top:2px dashed #88aa96}.hall b{position:relative;background:#fff9ed}.point{position:absolute;left:12%;top:45%;height:11px;width:11px;background:#137e5c;border-radius:50%;animation:walk 2s ease-out forwards}.times{display:flex;gap:6px;overflow-x:auto;padding:8px 1px}.times button{white-space:nowrap;background:#e6f3dd}.times .busy{background:#ffe9de}.times .chosen{box-shadow:inset 0 0 0 2px #185040}.row{padding:13px 0;border-top:1px solid #dee7e1}.row button{margin:5px 6px 0 0;font-size:13px}.reminder{background:#fff0c9;padding:10px;border-radius:12px;margin:6px 0}dialog{margin:auto;width:min(90%,420px);color:inherit}dialog::backdrop{background:#0f302aac}button.seat:active{transform:translateY(2px)}.seat svg{margin-top:4px}.hall .point{z-index:1}.hall b{padding:0 2px}#message:not(:empty){position:sticky;top:5px;z-index:4;background:#fff3ce;padding:12px;border-radius:12px}#login{max-width:450px;margin:12vh auto}#login input{width:100%;margin:16px 0}#login button{width:100%}[hidden]{display:none!important}a{color:#105440}button:focus-visible{outline:3px solid #dd9342}@keyframes rise{from{transform:translateY(5px)}}@keyframes walk{to{left:var(--dest)}}@media(max-width:550px){main{padding:10px}.card{padding:12px}.seat{font-size:12px}.seat svg{height:78px}.seat small{font-size:11px}.float{padding:5px}.hall{font-size:11px}.banner{padding:16px}.bar{gap:6px}.bar select{font-size:14px}}@media(prefers-reduced-motion:reduce){*{animation:none!important}.point{left:var(--dest)}}
+</style>
+<main><header><strong>◖▥◗ LughaCare</strong><span id="tag"></span><button id="logout" hidden>Lock dashboard</button></header>
+<div id="message" role="status"></div>
+<form class="card" id="login" hidden><small>PRIVATE · LOCALHOST</small><h1>Team sign in</h1><p>Use the staff password displayed by Hotspot.bat.</p><input type="password" id="password" required placeholder="Staff password" autocomplete="current-password"><button class="primary">View schedule</button></form>
+<section id="board" hidden>
+<div class="banner"><small id="context"></small><h1 id="headline"></h1><p id="summary"></p><button id="jump">My visits ↓</button></div>
+<div id="due" aria-live="polite"></div>
+<div class="card" id="planner"><div class="line"><h2>Choose a time · PKT</h2><button id="refresh">Refresh</button></div>
+<div class="bar"><label id="shopLabel">Business<select id="shop"><option value="dental">Smile Dental</option><option value="salon">Noor Salon</option><option value="repair">Orbit Repairs</option></select></label><label>Date<select id="day"></select></label><label id="serviceLabel">Service<select id="service"></select></label></div>
+<div id="times" class="times"></div><div id="map" class="plan"></div>
+<small>Illustrative rooms and fictional team. One hour per visit. Cancel or move before the start time. Green means free. Peach means booked.</small>
+<div class="line"><p id="selection"></p><button class="primary" id="book">Book here</button><button id="reset" hidden>Stop moving</button></div></div>
+<div class="card" id="appointments"><h2 id="listTitle">My visits</h2><div id="filters" hidden class="bar"><label>Show<select id="scope"><option value="today">Today</option><option value="tonight">Tonight · 17:00 onward</option><option value="all">All upcoming days</option></select></label><label>Team member<select id="team"></select></label><button id="notify">Enable desktop alerts</button></div><div id="list"></div></div>
+<div class="card" id="location"><small>LOCATION · LAHORE</small><h2 id="place"></h2><p id="businessAddress"></p><hr><b>Shaukat Khanum Memorial Cancer Hospital</b><p>7-A Block R-3, Johar Town, Lahore · +92 42 3590 5000</p>
+<p>Ask hospital reception for current lift, stairs and room directions. The illustration above is a fictional demo. This app cannot book hospital appointments.</p>
+<div class="bar"><button id="maps">Open map ↗</button><button id="official">Official contacts ↗</button></div></div>
+</section>
+<dialog id="confirm"><h2 id="prompt"></h2><p id="detail"></p><div class="bar"><button id="no">Go back</button><button id="yes" class="primary">Confirm</button></div></dialog></main>
+<script>
+const $=id=>document.getElementById(id),native=!!window.LocalDesk,admin=!native&&location.pathname==='/',args=new URLSearchParams(location.search)
+let cfg=native?JSON.parse(LocalDesk.config()):{},shop=cfg.shop||args.get('shop')||'dental',slot=cfg.slot||args.get('slot')||'',seat=0,data,pass='',moving='',hold=false,first=true,seen=new Set(),todo,oldMap=''
+let english=cfg.lang!=='ur'&&args.get('lang')!=='ur'
+$('tag').textContent=admin?'Team dashboard':'Local demo · PKT'
+$('login').hidden=!admin
+$('shopLabel').hidden=!admin
+$('shop').value=shop
+$('book').hidden=$('serviceLabel').hidden=admin
+$('filters').hidden=!admin
+$('jump').textContent=admin?'View appointments ↓':'My visits ↓'
+$('jump').onclick=()=>$('appointments').scrollIntoView()
+function options(el,pairs){
+ const prior=el.value;el.replaceChildren(...pairs.map(([v,t])=>new Option(t,v)))
+ if(pairs.some(([v])=>String(v)===prior))el.value=prior
+}
+function msg(t){$('message').textContent=t}
+function finish(v){
+ hold=false
+ if(v.error){msg(v.error);return}
+ data=v;pass=admin?pass:'';$('board').hidden=false;$('login').hidden=true;$('logout').hidden=!admin
+ if(v.shop!==shop)return
+ if(first){
+  options($('service'),v.services.map((s,i)=>[i,s[english?0:1]]))
+  $('service').value=String(cfg.service||args.get('service')||0)
+  options($('team'),[['','All staff'],...v.rooms.map(s=>[s[2],s[2]])])
+ }
+ options($('day'),[...new Set(v.times.map(s=>s.slice(0,10)))].map(d=>[d,d===v.today?'Today':d]))
+ if(!v.times.includes(slot))slot=v.times[0]||''
+ $('day').value=slot.slice(0,10)
+ $('context').textContent=v.label+'  /  '+(admin?'STAFF':'BOOKING')
+ $('place').textContent=v.label+' · Demo'
+ $('businessAddress').textContent=v.place
+ let next=v.visits.filter(r=>!r.cancelled&&r.slot>=v.now)
+ $('headline').textContent=admin?'Today’s appointments':english?'Choose your room':'اپنا وقت منتخب کریں'
+ $('summary').textContent=admin?next.filter(r=>r.slot.startsWith(v.today)).length+' remaining today · '+next.filter(r=>r.slot.startsWith(v.today)&&r.slot.slice(11)>='17:00').length+' tonight':next.length+' upcoming · '+v.label
+ if(first)seat=Math.max(0,v.rooms.findIndex((_,j)=>!occupied(slot,j)))
+ draw();list();alerts()
+ if(first){let chosen=$('times').querySelector('.chosen');if(chosen)$('times').scrollLeft=chosen.offsetLeft-$('times').offsetLeft;let target=cfg.view||args.get('view');if(target==='visits'||target==='location')$(target==='visits'?'appointments':'location').scrollIntoView();first=false}
+}
+async function load(action='list',extra={}){
+ if(hold)return
+ hold=true
+ const d={action,shop,...extra}
+ if(action!=='list')msg('Saving…')
+ if(native){LocalDesk.run(JSON.stringify(d));return}
+ try{
+ let r=await fetch(admin?'/staff':'/visits',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...d,password:pass,token:localStorage.deskToken ||= crypto.randomUUID()})})
+ if(!r.ok)throw Error(r.status===403?'Check your password.':'Could not refresh. Check the laptop.')
+ complete(await r.json(),action)
+ }catch(e){hold=false;msg(e.message)}
+}
+function complete(v,action){
+ if(!v.error)msg(action==='list'?'':action==='cancel'?'Cancelled. This seat is available again.':'Saved. Check My visits to set your reminder.')
+ finish(v)
+ if(!v.error&&action!=='list'){moving='';draw();$('appointments').scrollIntoView()}
+}
+function seatArt(bed){return '<svg viewBox="0 0 110 104" aria-hidden="true"><ellipse cx="55" cy="94" rx="38" ry="7" fill="#123d3420"/><g stroke="#29554f" stroke-width="3" stroke-linejoin="round">'+(bed?'<rect x="21" y="7" width="68" height="86" rx="10" fill="#aacfc2"/><rect x="28" y="11" width="54" height="24" rx="8" fill="white"/><rect x="24" y="38" width="62" height="47" rx="6" fill="#7bbba7"/><path d="M31 46H79"/>':'<rect x="48" y="64" width="14" height="25" fill="#bed9cf"/><rect x="27" y="86" width="56" height="8" rx="4" fill="#54796e"/><rect x="24" y="14" width="62" height="54" rx="18" fill="#79bda1"/><rect x="35" y="6" width="40" height="19" rx="8" fill="#c0e7cf"/><rect x="20" y="50" width="70" height="24" rx="10" fill="#afdaca"/><rect x="13" y="40" width="13" height="28" rx="6" fill="#ecf5f1"/><rect x="84" y="40" width="13" height="28" rx="6" fill="#ecf5f1"/>')+'</g></svg>'}
+function occupied(s,j){return data.occupied.some(r=>r.slot===s&&r.seat===j)}
+function draw(){
+ const sign=JSON.stringify([slot,seat,data.occupied,data.released,shop,data.times])
+ if(sign!==oldMap){
+ oldMap=sign
+ let offset=$('times').scrollLeft;$('times').replaceChildren()
+ for(let s of data.times.filter(x=>x.startsWith($('day').value))){
+ let n=data.rooms.filter((_,j)=>!occupied(s,j)).length,b=document.createElement('button');b.textContent=s.slice(11)+' · '+(n?n+' free':'Booked');b.className=(n?'':'busy')+(s===slot?' chosen':'');b.onclick=()=>pick(s);$('times').append(b)}
+ $('times').scrollLeft=offset
+ $('map').replaceChildren()
+ data.rooms.forEach(([room,name,staff],j)=>{
+ let b=document.createElement('button'),busy=occupied(slot,j),cancelled=data.released.filter(r=>r.slot===slot&&r.seat===j).sort((a,b)=>b.at.localeCompare(a.at))[0]
+ b.className='seat'+(busy?' taken':'');b.dataset.selected=seat===j
+ b.innerHTML='<b>'+room+'</b><small>'+staff+'</small><span class="float">'+slot.slice(11)+'<br>'+(busy?'Booked':'Free')+'</span>'+seatArt(name.includes('Bed'))+name+'<small>'+(busy?'Cancel by '+slot.slice(11):cancelled?'Cancelled '+cancelled.at.slice(11):'60 min')+'</small>'
+ b.onclick=()=>{seat=j;draw()};$('map').append(b)})
+ let hall=document.createElement('div');hall.className='hall';hall.innerHTML='<b>Reception</b><span class="point" style="--dest:'+((seat+.5)*100/3)+'%"></span><b>Lift · Stairs <svg width="22" height="15" viewBox="0 0 22 15"><path d="M0 14h6V10h5V6h5V2h6" stroke="#185040" stroke-width="2" fill="none"/></svg></b>';$('map').append(hall)
+ }
+ $('selection').textContent=data.rooms[seat][0]+' · '+slot+' · '+data.rooms[seat][2]
+ $('book').disabled=!slot||occupied(slot,seat)
+ $('book').textContent=moving?'Confirm move':english?'Book this seat':'بک کریں'
+ $('reset').hidden=!moving
+}
+function pick(s){slot=s;seat=Math.max(0,data.rooms.findIndex((_,j)=>!occupied(s,j)));draw()}
+function confirmAction(name,description,fn){$('prompt').textContent=name;$('detail').textContent=description;todo=fn;$('confirm').showModal()}
+$('no').onclick=()=>$('confirm').close()
+$('yes').onclick=()=>{$('confirm').close();todo()}
+$('book').onclick=()=>{
+ let d={seat,slot,service:+$('service').value,ref:moving}
+ confirmAction(moving?'Move appointment?':'Confirm demo booking?',data.services[d.service][0]+' · '+$('selection').textContent+' PKT. Cancel before the start time.',()=>load(d.ref?'move':'book',d))
+}
+$('reset').onclick=()=>{moving='';draw()}
+function list(){
+ let el=$('list');el.replaceChildren()
+ let scope=$('scope').value
+ $('listTitle').textContent=admin?'Team schedule':'My visits'
+ for(let r of data.visits){
+  if(admin&&((scope!=='all'&&!r.slot.startsWith(data.today))||(scope==='tonight'&&r.slot.slice(11)<'17:00')||($('team').value&&r.team!==$('team').value)))continue
+  let row=document.createElement('div');row.className='row';let title=document.createElement('b');title.textContent=r.slot+' · '+r.name+' · '+(r.cancelled?'Cancelled':'Booked');row.append(title)
+  let info=document.createElement('small');info.textContent=data.rooms[r.seat].join(' · ')+' · '+(r.cancelled?'Cancelled '+r.cancelled:'Ref '+r.ref);row.append(info)
+  function add(t,f,c=''){let b=document.createElement('button');b.textContent=t;b.className=c;b.onclick=f;row.append(b)}
+  if(!r.cancelled&&r.slot>data.now){
+   add('Remind me · 30 min',()=>remind(r))
+   if(!admin)add('Move',()=>{moving=r.ref;$('service').value=r.service;draw();$('planner').scrollIntoView();msg('Choose a new free time, then confirm the move.')})
+   add('Cancel',()=>confirmAction('Cancel appointment?',r.slot+' · '+r.team,()=>load('cancel',{ref:r.ref})),'cancel')
+  }
+  el.append(row)
+ }
+ if(!el.childElementCount)el.textContent='No appointments in this view.'
+}
+function remind(r){
+ if(native){LocalDesk.remind(r.ref);return}
+ const stamp=n=>new Date(n).toISOString().replace(/[-:]/g,'').slice(0,15)+'Z'
+ let lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//LughaCare//Visits//EN','BEGIN:VEVENT','UID:'+r.ref+'@lughacare.local','DTSTAMP:'+stamp(Date.now()),'DTSTART:'+stamp(r.starts),'DTEND:'+stamp(r.starts+3600000),'SUMMARY:LughaCare demo - '+r.team,'LOCATION:'+data.rooms[r.seat][0],'BEGIN:VALARM','TRIGGER:-PT30M','ACTION:DISPLAY','DESCRIPTION:Upcoming visit','END:VALARM','END:VEVENT','END:VCALENDAR']
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.join('\r\n')+'\r\n'],{type:'text/calendar'}));a.download='visit-'+r.ref+'.ics';a.click();msg('Import the calendar file to set the reminder. Update it if your visit changes.')
+}
+function alerts(){
+ $('due').replaceChildren()
+ for(let r of data.visits){
+ if(r.cancelled||r.starts<Date.now()||r.starts>Date.now()+1800000||admin&&$('team').value&&$('team').value!==r.team)continue
+ let line=document.createElement('div');line.className='reminder';line.textContent='Starting soon · '+r.slot+' · '+r.team+' · '+data.rooms[r.seat][0];$('due').append(line)
+ if(admin&&window.Notification&&Notification.permission==='granted'&&!seen.has(r.ref)){seen.add(r.ref);new Notification('LughaCare · Appointment soon',{body:line.textContent})}
+ }}
+$('notify').onclick=async()=>{if(!window.Notification)return msg('Use the calendar reminder instead.');let p=await Notification.requestPermission();msg(p==='granted'?'Keep this dashboard open for team reminders.':'Use a calendar reminder instead.');alerts()}
+$('refresh').onclick=()=>load()
+$('login').onsubmit=e=>{e.preventDefault();pass=$('password').value;$('password').value='';load()}
+$('logout').onclick=()=>{pass='';location.reload()}
+$('shop').onchange=()=>{if(hold){$('shop').value=shop;return}shop=$('shop').value;first=true;slot='';seat=0;$('team').value='';load()}
+$('scope').onchange=$('team').onchange=()=>{list();alerts()}
+$('day').onchange=()=>{pick(data.times.find(x=>x.startsWith($('day').value)));$('times').scrollLeft=0}
+$('maps').onclick=()=>native?LocalDesk.open('map'):window.open('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(data.hospital),'_blank','noopener')
+$('official').onclick=()=>native?LocalDesk.open('official'):window.open('https://shaukatkhanum.org.pk/contact-us/','_blank','noopener')
+if(!admin)load()
+setInterval(()=>{if(data&&(admin||!document.hidden)&&!$('confirm').open)load()},20000)
+</script></html>

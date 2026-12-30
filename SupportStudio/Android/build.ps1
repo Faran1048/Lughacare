@@ -7,7 +7,7 @@ $dest=Join-Path $Sdk ("apk-"+[guid]::NewGuid().ToString('N'))
 New-Item -Type Directory "$dest/classes","$dest/dex" |Out-Null
 function Invoke-Checked([string]$exe,[string[]]$options) { & $exe @options; if($LASTEXITCODE -ne 0){throw "Failed: $exe"} }
 Invoke-Checked "$tools/aapt2.exe" @('compile','--dir',"$PSScriptRoot/res",'-o',"$dest/res.zip")
-Invoke-Checked "$tools/aapt2.exe" @('link','-I',$jar,'--manifest',"$PSScriptRoot/AndroidManifest.xml",'-o',"$dest/base.apk","$dest/res.zip")
+Invoke-Checked "$tools/aapt2.exe" @('link','-A',"$PSScriptRoot/assets",'-I',$jar,'--manifest',"$PSScriptRoot/AndroidManifest.xml",'-o',"$dest/base.apk","$dest/res.zip")
 Invoke-Checked "$Java/bin/javac.exe" @('-encoding','UTF-8','-source','8','-target','8','-classpath',$jar,'-d',"$dest/classes","$PSScriptRoot/Main.java")
 Invoke-Checked "$Java/bin/jar.exe" @('cf',"$dest/classes.jar",'-C',"$dest/classes",'.')
 Invoke-Checked "$Java/bin/java.exe" @('-cp',"$tools/lib/d8.jar",'com.android.tools.r8.D8','--min-api','26','--lib',$jar,'--output',"$dest/dex","$dest/classes.jar")

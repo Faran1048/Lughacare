@@ -113,3 +113,7 @@ def reply(t,lang,b,context=None):
     if k==199:return answer('جی، سوال مختصر لکھ کر بھیج دیں۔','Yes, please type a short question.')
     raise ValueError(k)
 
+def suggest(t,lang):
+    k,score=match(t,lang)
+    if not k or score<.82 or score==1:return ''
+    return rows[k][int(lang=='en')]

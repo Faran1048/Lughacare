@@ -2,7 +2,7 @@
 <main><aside id=side><strong><span class=logo data-icon=wave></span>LughaCare</strong>
 <button id=clear data-icon=plus>New conversation</button>
 <a href="/" data-icon=phone>Live translation</a>
-<button id=requests data-icon=calendar>My requests</button>
+<button id=visitBoard>Rooms & bookings</button><button id=requests data-icon=calendar>My requests</button>
 <button id=help data-icon=person>Ask a person</button>
 <small class=caption>RECENT CHATS</small><div id=recent></div>
 <footer><button id=staff data-icon=inbox>Staff inbox</button><button id=prefs data-icon=settings>Voice & chat settings</button>
@@ -86,6 +86,11 @@ function reset(){
  // card(pick(last,'Welcome! Ask about services, hours or an appointment.','خوش آمدید! سروس، قیمت یا بکنگ کے بارے میں پوچھیں۔','Willkommen! Fragen Sie nach Leistungen, Öffnungszeiten oder einem Termin.'),false,last)
  $('history').open=false
 }
+function boardLink(v={}){
+ const a=document.createElement('a');a.href='/appointments?'+new URLSearchParams({shop:$('shop').value,lang:last,view:v.intent||'',slot:v.suggested||'',service:v.service||0})
+ a.target='_blank';a.rel='noopener';a.textContent=last==='ur'?'وقت، نقشہ اور بکنگ دیکھیں':'Open rooms, times & visits';a.style.cssText='background:#125b49;color:white;border-radius:14px;display:inline-block;padding:12px';return a
+}
+$('visitBoard').onclick=()=>boardLink().click()
 async function ask(t,voice=false){
  if(!t.trim()||busy)return
  rec?.abort();busy=true;$('send').disabled=true;silence();hide();card(t,true);note('Checking business FAQ…');let s=seq
@@ -95,7 +100,7 @@ async function ask(t,voice=false){
  let v=await api('ask',{text:t,smart:!direct&&$('smart').checked,turns:thread.items.slice(-7,-1).map(({mine,t})=>({mine,t:t.slice(0,260)})),context:ctx,lang:lang==='auto'&&voice?$('spoken').value:lang})
  if(s!==seq)return
  last=v.lang;ctx=v.service??ctx;card(v.text,false,last,v.source);note('Ready');if($('sound').checked)speak(v.text,last)
- if(v.intent==='booking')await booking(s)
+ if(['booking','schedule','visits','location'].includes(v.intent)){$('panel').hidden=false;$('panel').append(boardLink(v))}
  if(v.intent==='history')await historyList()
  if(v.intent==='handoff'){
  let p=$('panel');p.hidden=false;let q=node('input','');q.value=t;q.maxLength=400;q.setAttribute('aria-label','Question for staff')

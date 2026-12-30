@@ -1,22 +1,24 @@
 """Hotspot-only host for LughaCare Android. No SSH or internet tunnel."""
-import ipaddress,socket,ssl,tempfile,os,secrets,hashlib,threading,time,sys
+import re,ipaddress,socket,ssl,tempfile,os,secrets,hashlib,threading,time,sys
 from pathlib import Path
-from flask import request,abort
+from flask import Flask,request,abort
 from werkzeug.serving import make_server
 from werkzeug.serving import generate_adhoc_ssl_pair
 from cryptography.hazmat.primitives import serialization
-import mobile as m,desk,guide
+import mobile as m,desk,guide,visits
 from collections import deque
 os.chdir(Path(__file__).resolve().parent)
 m.room=f'{secrets.randbelow(1000000):06d}'
-app=m.app
+app=Flask(__name__,static_folder=None)
+app.config['MAX_CONTENT_LENGTH']=3800000
+app.add_url_rule('/api/<op>',view_func=m.api,methods=['POST'])
 failures=deque(maxlen=50)
 gate=threading.Lock()
 def private(ip):
     return any(ipaddress.ip_address(ip) in ipaddress.ip_network(c) for c in ('10.0.0.0/8','172.16.0.0/12','192.168.0.0/16','127.0.0.0/8'))
 @app.before_request
 def restrict():
-    if request.method!='POST' or request.path not in ['/api/'+n for n in ('hello','register','poll','dial','accept','end','leave','turn','assistant')]:abort(404)
+    if request.method!='POST' or request.path not in ['/api/'+n for n in ('hello','register','poll','dial','accept','end','leave','turn','assistant','visits','review')]:abort(404)
     if not private(request.remote_addr):abort(403)
     if not secrets.compare_digest(request.headers.get('X-Room','').encode(),m.room.encode()):
         with gate:
@@ -26,6 +28,21 @@ def restrict():
         abort(403)
 @app.post('/api/hello')
 def hello():return dict(connected=True)
+@app.post('/api/visits')
+def bookings():
+    device=request.headers.get('X-Device','')
+    if not re.fullmatch('[a-f0-9-]{32,40}',device):abort(403)
+    return visits.schedule(request.get_json(),device)
+@app.post('/api/review')
+def review():
+    d=request.get_json()
+    lang=d.get('lang')
+    if lang not in ('ur','en'):abort(400)
+    try:
+        text=m.transcript(d,lang)
+        if not text:return dict(error='No clear speech. Try again.')
+        return dict(original=text,suggestion=guide.suggest(text,lang) or text)
+    except Exception:return dict(error='Could not hear the phrase. Please repeat.')
 @app.post('/api/assistant')
 def assistant():
     d=request.get_json()
@@ -35,8 +52,8 @@ def assistant():
     try:
         t=m.transcript(d,lang)
         if not t:return dict(error='No speech detected. Please try again.')
-        ans=guide.reply(t,lang,b) or desk.answer(t,lang,b,None)
-        return dict(original=t,out=ans['text'],source=ans.get('source','Business guide'),audio=m.synth(ans['text'],lang,d.get('gender','female')))
+        ans=visits.action_reply(t,lang,d.get("shop","salon"),request.headers.get("X-Device","")) or guide.reply(t,lang,b) or desk.answer(t,lang,b,None)
+        return dict(original=t,intent=ans.get('intent',''),service=ans.get('service') or 0,suggested=ans.get('suggested',''),out=ans['text'],source=ans.get('source','Business guide'),audio=m.synth(ans['text'],lang,d.get('gender','female')))
     except Exception as e:
         print('Voice error',type(e).__name__);return dict(error='Please repeat or type the question.')
 def tls():
@@ -80,4 +97,5 @@ if __name__=='__main__':
     print('  Room PIN     ',m.room)
     print('\n  Enter the same details on both phones. Keep them private.')
     print('  Restart after changing Wi-Fi. Ctrl+C to stop.\n')
+    visits.launch()
     server.serve_forever()

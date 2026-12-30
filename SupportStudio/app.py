@@ -20,8 +20,8 @@ def recognize_urdu(encoded):
     import io
     with speech_lock:
         data=io.BytesIO(base64.b64decode(encoded,validate=True))
-        segments,_=model.transcribe(data,language='ur',task='transcribe',vad_filter=True,beam_size=3)
-        return ' '.join(seg.text.strip() for seg in segments).strip()
+        import speech_gate
+        return speech_gate.recognize(model,data,'ur')
 
 @app.post('/voice/urdu')
 def urdu_voice():
